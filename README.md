@@ -58,7 +58,7 @@ These are synthetic voices. The names are made up: the corpus is anonymous. Nobo
 
 ## Install
 
-You need Python 3.12, about 6 GB of free RAM and 8 GB of disk. No graphics card required. Tested on Windows 10.
+You need Python 3.12, about 6 GB of free RAM and 8 GB of disk. No graphics card required. Tested on Windows 10 and 11.
 
 ```powershell
 git clone https://github.com/mauroemartinez/generador-de-voces-rioplatenses.git
@@ -69,6 +69,8 @@ pip install torch==2.14.1 torchaudio==2.11.0 --index-url https://download.pytorc
 pip install -r requirements.txt
 $env:PYTHONUTF8 = 1
 ```
+
+Without an NVIDIA card, replace `cu126` with `cpu` in the PyTorch address: the download is much smaller.
 
 ## Usage
 
@@ -113,17 +115,37 @@ A JSON file with the voices and the sentences. `semilla` (seed) is optional: cha
 }
 ```
 
+### The two modes
+
+The model ships in `bfloat16`, a number format that some processors handle natively and others have to emulate, which is much slower. `generar` checks the processor and picks one:
+
+| Mode | For which processor | How it works | Measured |
+|---|---|---|---|
+| `directo` (direct) | With native `bfloat16`, such as a Ryzen 5 7600 | Uses the model as it ships | 4 s per second of audio |
+| `bloques` (blocks) | Without it, such as an i7-1365U laptop | Converts each block of the model right before using it, without doubling memory | about 10 s per second of audio, more if the PC is busy |
+
+To choose by hand, set `VOCES_MODO`:
+
+```powershell
+$env:VOCES_MODO = "bloques"
+```
+
+On a laptop, `$env:OMP_NUM_THREADS = 4` was faster than using every core. On Windows, the screen stays on while it generates, so the PC does not go to sleep.
+
 ## Problems we ran into
 
 - **The automatic check said everything was fine.** A transcriber writes “yerba” even when it sounds like “hierba”. That is why we measure sounds.
 - **The model sometimes does not stop and keeps babbling.** The program caps the length and tries another seed, up to four times.
 - **Several sentences together run into each other.** Generate one per file, try a few seeds and join them with a pause.
+- **Some sentences cut off the last word, or started with a piece of another one.** `agregar` leaves half a second of silence at the end of the recording. If a sentence still ends abruptly, `generar` tries another seed and keeps the one that ends best.
+- **Someone who says “sho” came out saying “hierba”.** The chosen stretch had no words with “ll” or “y”. Another stretch from the same person fixed it.
+- **Background noise is copied too.** Record somewhere quiet.
 - **The reference carries its mood.** A surprised recording makes everything sound surprised.
 - **Brands and acronyms** work better when written the way they sound.
 
 ## Limits
 
-- It takes about 4 seconds per second of audio on a Ryzen 5 7600. Good for videos and demos, not for live conversation.
+- It takes between 4 and 10 seconds or more per second of audio, depending on [the mode](#the-two-modes). Good for videos and demos, not for live conversation.
 - The numbers help you discard takes. The last word belongs to someone who listens.
 - There is no direct control over emotion.
 - If you publish audio made with OpenSLR 61 speakers, include the [credits](#credits). With your own recording this does not apply.
