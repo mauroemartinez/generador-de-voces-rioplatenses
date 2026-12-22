@@ -1,0 +1,7 @@
+{
+  "voces": {"narradora": "arf_09799", "narrador": "arm_05223"},
+  "tareas": [
+    {"voz": "narradora", "archivo": "ejemplo/yerba-ella", "texto": "¡Dale! Ya llegó la respuesta, y por suerte nadie se olvidó de la yerba."},
+    {"voz": "narrador", "archivo": "ejemplo/yerba-el", "texto": "Yo llego a las siete. ¿Vos querés que lleve la yerba?"}
+  ]
+}

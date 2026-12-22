@@ -1,0 +1,21 @@
+# Modelos, grabaciones y audios generados viven en la carpeta de datos, fuera del repo
+datos/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.amr
+*.3gp
+*.mp4
+*.webm
+# Notas y material propio
+privado/
+propias.json
+*.safetensors
+.venv/
+__pycache__/
+.env
+desktop.ini

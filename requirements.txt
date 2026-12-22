@@ -1,0 +1,8 @@
+# PyTorch se instala aparte (ver README): torch 2.14.1 y torchaudio 2.11.0
+qwen-tts==0.1.1
+transformers==4.57.3
+faster-whisper==1.2.1
+librosa==1.0.1
+soundfile==0.14.0
+imageio-ffmpeg==0.8.2
+remotezip==0.12.6

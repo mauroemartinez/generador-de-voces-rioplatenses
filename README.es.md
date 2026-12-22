@@ -1,0 +1,129 @@
+# Generador de voces rioplatenses
+
+<p>
+  <a href="README.md"><img src="https://raw.githubusercontent.com/mauroemartinez/mauroemartinez/main/assets/lang/en.svg" alt="English" height="30"></a>
+  <a href="README.es.md"><img src="https://raw.githubusercontent.com/mauroemartinez/mauroemartinez/main/assets/lang/es-active.svg" alt="Español" height="30"></a>
+</p>
+
+> Voces argentinas que dicen «sherba» y no «hierba». Se generan en una PC común, sin pagar por minuto y sin mandar tus textos a ningún servicio.
+
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3572A5?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.14-ee4c2c?logo=pytorch&logoColor=white)
+[![licencia: Apache 2.0](https://img.shields.io/badge/licencia-Apache%202.0-blue.svg)](LICENSE)
+
+[En simple](#en-simple) · [Cómo funciona](#cómo-funciona) · [Instalación](#instalación) · [Uso](#uso) · [Problemas](#problemas-que-encontramos) · [Límites](#límites)
+
+![El modelo dice la hierba si se le describe el acento y la sherba si se le muestra](docs/preview-es.svg)
+
+## En simple
+
+Los modelos de voz abiertos hablan español, pero por lo general con acento de España o neutro. Pedirles «acento porteño» no alcanza: dicen «vos» y siguen pronunciando la «ll» de Madrid.
+
+Este programa les muestra unos diez segundos de una persona argentina hablando. Con eso:
+
+1. **Genera** cualquier texto con esa voz y ese acento.
+2. **Mide** si el acento salió bien, mirando los sonidos y no las palabras.
+3. **Revisa** que el audio diga lo que pedía el guion.
+
+Podés usar hablantes de un corpus abierto o **tu propia voz**, grabada con el celular.
+
+## Cómo funciona
+
+| Paso | Herramienta | Qué hace |
+|---|---|---|
+| Referencia | [OpenSLR 61](https://www.openslr.org/61/) o tu grabación | Da la voz y el acento |
+| Generar | [Qwen3-TTS 1.7B](https://github.com/QwenLM/Qwen3-TTS) | Escucha la referencia y dice el texto nuevo |
+| Medir | [wav2vec2 de fonemas](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) y librosa | Lista los sonidos y calcula tono y ritmo |
+| Revisar | [Whisper large-v3-turbo](https://github.com/SYSTRAN/faster-whisper) | Transcribe y compara con el guion |
+
+### Qué probamos
+
+| Método | «La yerba» | Resultado |
+|---|---|---|
+| Describir la voz | `laʎeɾβa` | Acento de España |
+| Mostrar un hablante argentino | `laʃeɾβa` | Acento rioplatense en los 8 hablantes probados |
+| Promediar la identidad de dos hablantes | `laʎeɾβa` en 2 de 4 mezclas | El acento se pierde: viaja en la grabación |
+
+## Instalación
+
+Hacen falta Python 3.12, unos 6 GB de RAM libres y 8 GB de disco. No hace falta placa de video. Probado en Windows 10.
+
+```powershell
+git clone https://github.com/mauroemartinez/generador-de-voces-rioplatenses.git
+cd generador-de-voces-rioplatenses
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install torch==2.14.1 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu126
+pip install -r requirements.txt
+$env:PYTHONUTF8 = 1
+```
+
+## Uso
+
+```powershell
+python voces.py bajar                        # modelos, una sola vez
+python voces.py hablantes                    # 44 referencias argentinas
+python voces.py generar ejemplos/lote.json   # audios en datos/salida/
+python voces.py medir ejemplo                # acento, tono y ritmo
+```
+
+En la salida de `medir`, `sh` cuenta los sonidos rioplatenses e `y` los de «hierba». Una frase con «ll» o «y» tiene que dar `sh` mayor que cero.
+
+Para comparar un audio con su guion:
+
+```powershell
+python voces.py revisar datos/salida/ejemplo/yerba-el.wav "Yo llego a las siete. ¿Vos querés que lleve la yerba?"
+```
+
+### Con tu propia voz
+
+Grabá entre 10 y 15 segundos en un lugar callado, hablando normal. Que tenga palabras con «ll» e «y», y alguna pregunta.
+
+```powershell
+python voces.py agregar mivoz grabacion.m4a "Exactamente lo que dijiste en la grabación."
+```
+
+Tu grabación y los audios quedan en `datos/`, que Git ignora. Para usar otra carpeta, definí `VOCES_DATOS`. **Si la voz es de otra persona, pedile permiso.**
+
+### El lote
+
+Un archivo JSON con las voces y las frases. `semilla` es opcional: cambiarla da otra toma del mismo texto.
+
+```json
+{
+  "voces": {"narradora": "arf_09799", "yo": "mivoz"},
+  "tareas": [
+    {"voz": "narradora", "archivo": "demo/hola", "texto": "Ya llegó la respuesta."},
+    {"voz": "yo", "archivo": "demo/yerba", "texto": "¿Vos querés que lleve la yerba?", "semilla": 7}
+  ]
+}
+```
+
+## Problemas que encontramos
+
+- **El control automático decía que estaba todo bien.** Un transcriptor escribe «yerba» aunque suene «hierba». Por eso se miden los sonidos.
+- **El modelo a veces no corta y sigue balbuceando.** El programa limita la duración y prueba otra semilla, hasta cuatro veces.
+- **Varias oraciones juntas salen pegadas.** Conviene generar una por archivo, probar varias semillas y unirlas con una pausa.
+- **La referencia contagia el ánimo.** Un audio sorprendido hace que todo suene sorprendido.
+- **Las marcas y siglas** conviene escribirlas como suenan.
+
+## Límites
+
+- Tarda unos 4 segundos por cada segundo de audio en un Ryzen 5 7600. Sirve para videos y demos, no para conversar en vivo.
+- Los números ayudan a descartar. La última palabra es de alguien que escuche.
+- No hay control directo de la emoción.
+- Si publicás audio hecho con hablantes de OpenSLR 61, mirá sus condiciones. Con tu propia grabación no aplica.
+
+## Estructura
+
+```
+voces.py             el programa completo
+ejemplos/lote.json   dos frases para probar
+requirements.txt     dependencias con versión fija
+docs/                imágenes de este README
+datos/               modelos y audios, no se sube
+```
+
+## Licencia
+
+El código está bajo [Apache 2.0](LICENSE). Los modelos y las grabaciones se bajan de su origen y tienen sus propias licencias.
