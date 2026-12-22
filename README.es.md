@@ -58,7 +58,7 @@ Son voces sintéticas. Los nombres son inventados: el corpus es anónimo. Nadie 
 
 ## Instalación
 
-Hacen falta Python 3.12, unos 6 GB de RAM libres y 8 GB de disco. No hace falta placa de video. Probado en Windows 10.
+Hacen falta Python 3.12, unos 6 GB de RAM libres y 8 GB de disco. No hace falta placa de video. Probado en Windows 10 y 11.
 
 ```powershell
 git clone https://github.com/mauroemartinez/generador-de-voces-rioplatenses.git
@@ -69,6 +69,8 @@ pip install torch==2.14.1 torchaudio==2.11.0 --index-url https://download.pytorc
 pip install -r requirements.txt
 $env:PYTHONUTF8 = 1
 ```
+
+Sin placa NVIDIA, cambiá `cu126` por `cpu` en la dirección de PyTorch: la descarga es mucho más chica.
 
 ## Uso
 
@@ -111,17 +113,37 @@ Un archivo JSON con las voces y las frases. `semilla` es opcional: cambiarla da 
 }
 ```
 
+### Los dos modos
+
+El modelo viene en `bfloat16`, un formato de números que algunos procesadores resuelven solos y otros tienen que emular, mucho más lento. `generar` mira el procesador y elige:
+
+| Modo | Para qué procesador | Cómo trabaja | Medido |
+|---|---|---|---|
+| `directo` | Con `bfloat16` propio, como un Ryzen 5 7600 | Usa el modelo tal como viene | 4 s por segundo de audio |
+| `bloques` | Sin él, como un i7-1365U de notebook | Convierte cada bloque del modelo justo antes de usarlo, sin duplicar la memoria | unos 10 s por segundo de audio, más si la PC está en uso |
+
+Para elegirlo a mano, definí `VOCES_MODO`:
+
+```powershell
+$env:VOCES_MODO = "bloques"
+```
+
+En una notebook, `$env:OMP_NUM_THREADS = 4` rindió más que usar todos los núcleos. En Windows, la pantalla queda prendida mientras genera, para que la PC no se suspenda.
+
 ## Problemas que encontramos
 
 - **El control automático decía que estaba todo bien.** Un transcriptor escribe «yerba» aunque suene «hierba». Por eso se miden los sonidos.
 - **El modelo a veces no corta y sigue balbuceando.** El programa limita la duración y prueba otra semilla, hasta cuatro veces.
 - **Varias oraciones juntas salen pegadas.** Conviene generar una por archivo, probar varias semillas y unirlas con una pausa.
+- **Algunas frases cortaban de golpe la última palabra, o arrancaban con un pedazo de otra.** `agregar` deja medio segundo de silencio al final de la grabación. Si igual una frase termina cortada, `generar` prueba otra semilla y se queda con la que mejor termina.
+- **Una persona que dice «sho» salió diciendo «hierba».** El tramo elegido no tenía palabras con «ll» ni «y». Con otro tramo de la misma persona se arregló.
+- **El ruido de fondo también se copia.** Conviene grabar en un lugar callado.
 - **La referencia contagia el ánimo.** Un audio sorprendido hace que todo suene sorprendido.
 - **Las marcas y siglas** conviene escribirlas como suenan.
 
 ## Límites
 
-- Tarda unos 4 segundos por cada segundo de audio en un Ryzen 5 7600. Sirve para videos y demos, no para conversar en vivo.
+- Tarda entre 4 y 10 segundos o más por cada segundo de audio, según [el modo](#los-dos-modos). Sirve para videos y demos, no para conversar en vivo.
 - Los números ayudan a descartar. La última palabra es de alguien que escuche.
 - No hay control directo de la emoción.
 - Si publicás audio hecho con hablantes de OpenSLR 61, sumá los [agradecimientos](#agradecimientos). Con tu propia grabación no aplica.
