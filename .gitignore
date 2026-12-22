@@ -11,6 +11,8 @@ datos/
 *.3gp
 *.mp4
 *.webm
+# Muestras con licencia abierta, las únicas que se suben
+!muestras/*.mp3
 # Notas y material propio
 privado/
 propias.json

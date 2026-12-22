@@ -11,7 +11,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.14-ee4c2c?logo=pytorch&logoColor=white)
 [![license: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-[In plain words](#in-plain-words) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [Problems](#problems-we-ran-into) · [Limits](#limits)
+[In plain words](#in-plain-words) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [Problems](#problems-we-ran-into) · [Limits](#limits) · [Credits](#credits)
 
 ![The model says la hierba when the accent is described and la sherba when it is shown](docs/preview-en.svg)
 
@@ -43,6 +43,18 @@ You can use speakers from an open corpus or **your own voice**, recorded on a ph
 | Describing the voice | `laʎeɾβa` | Accent from Spain |
 | Showing an Argentine speaker | `laʃeɾβa` | Rioplatense accent in all 8 speakers tested |
 | Averaging the identity of two speakers | `laʎeɾβa` in 2 of 4 blends | The accent is lost: it travels in the recording |
+
+### Listen
+
+| Voice | Sample | Corpus speaker |
+|---|---|---|
+| Victoria | [victoria.mp3](muestras/victoria.mp3) | `arf_08784` |
+| Julieta | [julieta.mp3](muestras/julieta.mp3) | `arf_06136` |
+| Clara | [clara.mp3](muestras/clara.mp3) | `arf_03349` |
+| Nicolás | [nicolas.mp3](muestras/nicolas.mp3) | `arm_07049` |
+| Santiago | [santiago.mp3](muestras/santiago.mp3) | `arm_02484` |
+
+These are synthetic voices. The names are made up: the corpus is anonymous. Nobody recorded these sentences.
 
 ## Install
 
@@ -114,7 +126,7 @@ A JSON file with the voices and the sentences. `semilla` (seed) is optional: cha
 - It takes about 4 seconds per second of audio on a Ryzen 5 7600. Good for videos and demos, not for live conversation.
 - The numbers help you discard takes. The last word belongs to someone who listens.
 - There is no direct control over emotion.
-- If you publish audio made with OpenSLR 61 speakers, check their terms. With your own recording this does not apply.
+- If you publish audio made with OpenSLR 61 speakers, include the [credits](#credits). With your own recording this does not apply.
 
 ## Structure
 
@@ -123,9 +135,24 @@ voces.py             the whole program
 ejemplos/lote.json   two sentences to try
 requirements.txt     pinned dependencies
 docs/                images for this README
+muestras/            five voices to listen to, CC BY-SA 4.0
 datos/               models and audio, never uploaded
 ```
 
+## Credits
+
+Thanks to the volunteers in Buenos Aires who recorded the corpus, and to those who published it.
+
+- **Corpus:** [Crowdsourced high-quality Argentinian Spanish speech data set, OpenSLR 61](https://www.openslr.org/61/). Copyright 2018, 2019 Google, Inc. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Paper:** Guevara-Rukoz et al., [Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech](https://www.aclweb.org/anthology/2020.lrec-1.801), LREC 2020.
+- **Changes:** the samples are new sentences, synthesized with Qwen3-TTS from those recordings, with adjusted loudness. Nicolás is slowed down by 8%.
+
+The corpus authors are not involved in this project and do not endorse it.
+
+If you use one of these voices, copy this next to your work:
+
+> Voice synthesized from OpenSLR 61, © 2018, 2019 Google, Inc., CC BY-SA 4.0. https://www.openslr.org/61/ · https://creativecommons.org/licenses/by-sa/4.0/
+
 ## License
 
-The code is under [Apache 2.0](LICENSE). Models and recordings are downloaded from their source and have their own licenses.
+The code is under [Apache 2.0](LICENSE). The audio in `muestras/` is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models and recordings are downloaded from their source and have their own licenses.
