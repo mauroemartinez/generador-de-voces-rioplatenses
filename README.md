@@ -99,7 +99,7 @@ Record 10 to 15 seconds somewhere quiet, speaking normally. Include words with �
 python voces.py agregar mivoz recording.m4a "Exactly what you said in the recording."
 ```
 
-Your recording and the audio stay in `datos/`, which Git ignores. To use another folder, set `VOCES_DATOS`. **If the voice belongs to someone else, ask for their permission.**
+Your recording and the audio stay in `datos/`, which Git ignores. To use another folder, set `VOCES_DATOS`. To keep the models elsewhere, set `VOCES_MODELOS`. **If the voice belongs to someone else, ask for their permission.**
 
 ### The batch file
 
@@ -114,6 +114,16 @@ A JSON file with the voices and the sentences. `semilla` (seed) is optional: cha
   ]
 }
 ```
+
+### In another language
+
+The model also speaks English, Chinese and other languages. Add `idioma` to the line:
+
+```json
+{"voz": "yo", "archivo": "demo/poema", "texto": "床前明月光，疑是地上霜。", "idioma": "Chinese", "solo_timbre": true}
+```
+
+The reference passes on its accent. With `solo_timbre`, the program copies the color of the voice and not the way of speaking: in Chinese it went from wrong sounds to a well-spoken verse. In English the Argentine accent stayed; for that, we suggest a reference recorded in English.
 
 ### The two modes
 

@@ -97,7 +97,7 @@ Grabá entre 10 y 15 segundos en un lugar callado, hablando normal. Que tenga pa
 python voces.py agregar mivoz grabacion.m4a "Exactamente lo que dijiste en la grabación."
 ```
 
-Tu grabación y los audios quedan en `datos/`, que Git ignora. Para usar otra carpeta, definí `VOCES_DATOS`. **Si la voz es de otra persona, pedile permiso.**
+Tu grabación y los audios quedan en `datos/`, que Git ignora. Para usar otra carpeta, definí `VOCES_DATOS`. Para tener los modelos aparte, `VOCES_MODELOS`. **Si la voz es de otra persona, pedile permiso.**
 
 ### El lote
 
@@ -112,6 +112,16 @@ Un archivo JSON con las voces y las frases. `semilla` es opcional: cambiarla da 
   ]
 }
 ```
+
+### En otro idioma
+
+El modelo también habla inglés, chino y otros idiomas. Sumá `idioma` a la frase:
+
+```json
+{"voz": "yo", "archivo": "demo/poema", "texto": "床前明月光，疑是地上霜。", "idioma": "Chinese", "solo_timbre": true}
+```
+
+La referencia contagia su acento. Con `solo_timbre`, el programa copia el color de la voz y no la forma de hablar: en chino pasó de sonidos equivocados a un verso bien dicho. En inglés, el acento argentino siguió; para eso sugerimos una referencia grabada en inglés.
 
 ### Los dos modos
 

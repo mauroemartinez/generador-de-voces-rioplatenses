@@ -7,13 +7,13 @@
   python voces.py medir carpeta_o_archivo      acento, tono y ritmo
   python voces.py revisar carpeta "texto"      transcribe y compara con el guion
 
-Los datos van a VOCES_DATOS (por defecto, ./datos).
+Los datos van a VOCES_DATOS (por defecto, ./datos). Los modelos, a VOCES_MODELOS (por defecto, dentro de los datos).
 """
 import io, json, os, re, sys, time, unicodedata, urllib.request
 from pathlib import Path
 
 DATOS = Path(os.environ.get("VOCES_DATOS", Path(__file__).parent / "datos"))
-MODELOS, SALIDA, REF = DATOS / "modelos", DATOS / "salida", DATOS / "salida" / "ref61"
+MODELOS, SALIDA, REF = Path(os.environ.get("VOCES_MODELOS", DATOS / "modelos")), DATOS / "salida", DATOS / "salida" / "ref61"
 VERSIONES = [  # repo, versión fijada, carpeta
     ("Qwen/Qwen3-TTS-12Hz-1.7B-Base", "fd4b254389122332181a7c3db7f27e918eec64e3", "base-1.7B"),
     ("facebook/wav2vec2-lv-60-espeak-cv-ft", "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4", "fonemas"),
@@ -146,7 +146,7 @@ def _final(y, hz):
 
 
 def generar(lote):
-    """Lote: {"voces": {"nombre": "arf_09799"}, "tareas": [{"voz", "archivo", "texto", "semilla"?}]}. Lo hecho no se repite."""
+    """Lote: {"voces": {"nombre": "arf_09799"}, "tareas": [{"voz", "archivo", "texto", "semilla"?, "idioma"?, "solo_timbre"?}]}. Lo hecho no se repite."""
     os.environ["HF_HUB_OFFLINE"] = "1"
     import soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
@@ -162,15 +162,18 @@ def generar(lote):
         if destino.exists(): continue
         destino.parent.mkdir(parents=True, exist_ok=True)
         quien = lote["voces"][t["voz"]]
-        if quien not in voz:
-            voz[quien] = modelo.create_voice_clone_prompt(ref_audio=str(REF / f"{quien}.wav"), ref_text=dichos[quien])
+        # Con solo_timbre copia el color de la voz y deja la forma de hablar de la referencia.
+        clave = quien, bool(t.get("solo_timbre"))
+        if clave not in voz:
+            voz[clave] = modelo.create_voice_clone_prompt(ref_audio=str(REF / f"{quien}.wav"), ref_text=dichos[quien], x_vector_only_mode=clave[1])
         # A veces el modelo no corta y sigue balbuceando: tope según el largo del texto (unas 14 letras
         # por segundo, 12,5 tokens por segundo) y otra semilla si lo toca. También si corta de golpe la última
         # palabra; ahí se queda con la toma que mejor termina.
-        tope = int((len(t["texto"]) / 14 * 1.8 + 2) * 12.5); inicio = time.time(); mejor = None
+        largo = sum(3.5 if c > "\u2e80" else 1 for c in t["texto"])  # un carácter chino dura como tres o cuatro letras
+        tope = int((largo / 14 * 1.8 + 2) * 12.5); inicio = time.time(); mejor = None
         for intento in range(4):
             torch.manual_seed(t.get("semilla", 5) + intento)
-            audio, hz = modelo.generate_voice_clone(text=t["texto"], language="Spanish", voice_clone_prompt=voz[quien], max_new_tokens=tope)
+            audio, hz = modelo.generate_voice_clone(text=t["texto"], language=t.get("idioma", "Spanish"), voice_clone_prompt=voz[clave], max_new_tokens=tope)
             if len(audio[0]) / hz >= (tope - 3) / 12.5:
                 print(f"{t['archivo']}: no cerró la frase, pruebo otra semilla", flush=True); continue
             corte = _final(audio[0], hz)
