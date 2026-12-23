@@ -6,7 +6,7 @@
   python voces.py listar                            voces disponibles
   python voces.py validar LOTE                      revisa el lote sin cargar modelos
   python voces.py generar LOTE                      audios en datos/salida/
-  python voces.py medir RUTA...                     acento, tono y ritmo
+  python voces.py medir LOTE                        acento palabra por palabra, tono y ritmo
   python voces.py revisar LOTE                      transcribe y compara con el guion
   python voces.py parecido LOTE                     cuánto se parece cada toma a su voz de referencia
 
@@ -32,7 +32,7 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 DATOS = Path(os.environ.get("VOCES_DATOS", Path(__file__).parent / "datos"))
 MODELOS = Path(os.environ.get("VOCES_MODELOS", DATOS / "modelos"))
@@ -55,6 +55,18 @@ IDIOMAS = {
 CLAVES_TAREA = ("voz", "archivo", "texto", "semilla", "idioma", "solo_timbre")
 SEMILLA = 5  # la que se usa si la tarea no trae una
 FALTAN_MODELOS = "faltan los modelos: corré `python voces.py bajar`"
+RIOPLATENSES = "ʃʒɕʑ"  # cómo anota el reconocedor el sonido rioplatense de «ll» e «y»
+# A qué clase pertenece cada símbolo del reconocedor, para emparejar lo que se oyó con lo que dice el texto.
+_CLASES = {
+    simbolo: clase
+    for simbolos, clase in (
+        ("aɐɑæʌ", "a"), ("eɛəɜɵœø", "e"), ("iɪɨy", "i"), ("oɔ", "o"), ("uʊɯw", "u"), ("bβvʋ", "b"), ("dðɖ", "d"),
+        ("gɡɣ", "g"), ("kqc", "k"), ("xhχħɦ", "x"), ("szθʂʐ", "s"), (RIOPLATENSES, "S"), ("jʝʎɟ", "J"),
+        ("lɭɫ", "l"), ("nŋɲɳ", "n"), ("rɾɹɻʁɽ", "r"), ("m", "m"), ("p", "p"), ("f", "f"), ("t", "t"),
+    )
+    for simbolo in simbolos
+}  # fmt: skip
+_PARECIDOS = {frozenset(par) for par in ("rd", "sx", "iJ", "lr", "nm", "bu", "gx", "sS", "CS")}  # se suelen confundir
 
 _json = None  # con --json, la salida de verdad: ahí va un objeto por línea y todo lo demás se desvía a stderr
 
@@ -524,6 +536,35 @@ def _sin_freno() -> None:
     k.SetThreadExecutionState(0x80000003)  # sistema y pantalla despiertos
 
 
+def memoria_maxima_mb() -> int | None:
+    """Lo máximo que el programa llegó a ocupar en la memoria del equipo hasta ahora, en MB."""
+    try:
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes
+
+            class Contadores(ctypes.Structure):  # PROCESS_MEMORY_COUNTERS
+                _fields_ = [("cb", wintypes.DWORD), ("fallos", wintypes.DWORD), ("maximo", ctypes.c_size_t)] + [
+                    (f"otro{n}", ctypes.c_size_t) for n in range(7)
+                ]
+
+            cuenta = Contadores()
+            cuenta.cb = ctypes.sizeof(Contadores)
+            nucleo, psapi = ctypes.WinDLL("kernel32"), ctypes.WinDLL("psapi")
+            nucleo.GetCurrentProcess.restype = wintypes.HANDLE
+            psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+            psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+            if not psapi.GetProcessMemoryInfo(nucleo.GetCurrentProcess(), ctypes.byref(cuenta), cuenta.cb):
+                return None
+            return round(cuenta.maximo / 2**20)
+        import resource
+
+        maximo = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss  # en Linux viene en kB; en macOS, en bytes
+        return round(maximo / (2**20 if sys.platform == "darwin" else 2**10))
+    except (OSError, ValueError, ImportError, AttributeError):
+        return None
+
+
 def final_db(y, hz: int) -> float:
     """Cuánto suenan los últimos 40 ms frente a la voz, en dB. Cerca de cero, la última palabra quedó cortada."""
     import numpy as np
@@ -604,7 +645,8 @@ def generar(ruta: str, rehacer: bool = False) -> int:
         toma = {
             "archivo": t["archivo"], **receta(t, hablante), "semilla_usada": mejor[2], "intentos": intento + 1,
             "segundos": round(len(mejor[1]) / hz, 2), "final_db": round(mejor[0], 1), "modo": modo,
-            "computo_s": round(time.time() - inicio), "fecha": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "computo_s": round(time.time() - inicio), "memoria_mb": memoria_maxima_mb(),
+            "fecha": time.strftime("%Y-%m-%dT%H:%M:%S"),
         }  # fmt: skip
         with REGISTRO.open("a", encoding="utf-8") as registro:
             registro.write(json.dumps(toma, ensure_ascii=False) + "\n")
@@ -612,7 +654,7 @@ def generar(ruta: str, rehacer: bool = False) -> int:
         cuenta["generada"] += 1
         emitir(
             {**ficha, "estado": "generada"}
-            | {k: toma[k] for k in ("segundos", "semilla_usada", "intentos", "final_db", "computo_s")}
+            | {k: toma[k] for k in ("segundos", "semilla_usada", "intentos", "final_db", "computo_s", "memoria_mb")}
         )
     resumen = [f"{cuenta['generada']} generadas", f"{cuenta['ya_estaba']} ya estaban"]
     if cuenta["cambiada"]:
@@ -649,13 +691,109 @@ def colapsar(ids: list[int], simbolo: dict[int, str]) -> list[str]:
 def contar_acento(fonemas: str) -> tuple[int, int]:
     """(sh, y). sh cuenta el sonido rioplatense de «ll» e «y» («sherba»); y, el de «hierba».
     La «ch» no cuenta: es una t seguida de sh."""
-    return len(re.findall("(?<!t)[ʃʒɕʑ]", fonemas)), len(re.findall("[ʝʎɟ]", fonemas))
+    return len(re.findall(f"(?<!t)[{RIOPLATENSES}]", fonemas)), len(re.findall("[ʝʎɟ]", fonemas))
 
 
-def medir(rutas: list[str]) -> int:
+def sonidos_del_texto(texto: str) -> list[tuple[str, str | None]]:
+    """Los sonidos que tendría que tener el texto, de a uno, como (clase, palabra). La palabra va solo en los sitios
+    donde se nota el acento, que llevan la clase «Y»: cada «ll» y cada «y» que suena como consonante. La «y»
+    suelta y la del final de «hoy» o «muy» son vocales. Un «sh» escrito, como en «show», va aparte con la clase
+    «S», porque suena igual en cualquier acento. Alcanza para ubicar cada palabra en el audio, no para más."""
+    sonidos: list[tuple[str, str | None]] = []
+    for palabra in re.findall(r"[^\W\d_]+", texto.lower()):
+        p, i = palabra.translate(str.maketrans("áéíóúàèìòù", "aeiouaeiou")), 0
+        while i < len(p):
+            c, sigue, paso = p[i], p[i + 1 : i + 2], 2
+            if c + sigue == "ll":
+                sonidos.append(("Y", palabra))
+            elif c + sigue == "ch":
+                sonidos.append(("C", None))
+            elif c + sigue == "sh" and not (i == 2 and p.startswith("desh")):  # en «deshacer» la hache es muda
+                sonidos.append(("S", None))
+            elif c + sigue == "rr":
+                sonidos.append(("r", None))
+            elif c + sigue in ("qu", "gu") and p[i + 2 : i + 3] in ("e", "i"):
+                sonidos.append(("k" if c == "q" else "g", None))
+            else:
+                paso = 1
+                if c == "y":
+                    sonidos.append(("Y", palabra) if sigue and sigue in "aeiou" else ("i", None))
+                elif c in "cg" and sigue and sigue in "ei":
+                    sonidos.append(("s" if c == "c" else "x", None))
+                elif c == "x":
+                    sonidos += [("k", None), ("s", None)]
+                elif c != "h":
+                    clase = {"c": "k", "q": "k", "j": "x", "ñ": "n", "v": "b", "w": "u", "z": "s", "ü": "u"}.get(c, c)
+                    if clase in "abdefgiklmnoprstux":
+                        sonidos.append((clase, None))
+            i += paso
+    return sonidos
+
+
+def sonidos_oidos(fonemas: str) -> list[tuple[str, str]]:
+    """Lo que oyó el reconocedor, de a un sonido, como (clase, símbolo). La «ch» va aparte, con la clase «C»:
+    es una t seguida de sh. Las marcas de largo y de matiz no cuentan."""
+    oidos, i = [], 0
+    while i < len(fonemas):
+        if fonemas[i] == "t" and fonemas[i + 1 : i + 2] and fonemas[i + 1] in RIOPLATENSES:
+            oidos.append(("C", fonemas[i : i + 2]))
+            i += 1
+        elif fonemas[i] in _CLASES:
+            oidos.append((_CLASES[fonemas[i]], fonemas[i]))
+        i += 1
+    return oidos
+
+
+def _distancia(esperado: str, oido: str) -> float:
+    """Cuánto cuesta dar por bueno que un sonido esperado se oyó como otro: nada si es el mismo, la mitad si se
+    suelen confundir y uno si no tienen nada que ver."""
+    if esperado == oido:
+        return 0.0
+    if esperado == "Y":  # el sitio del acento: vale tanto el sonido rioplatense como el de «hierba»
+        return {"S": 0.0, "J": 0.0, "s": 0.5, "i": 0.5}.get(oido, 1.0)
+    if (esperado in "aeiou" and oido in "aeiou") or frozenset((esperado, oido)) in _PARECIDOS:
+        return 0.5
+    return 1.0
+
+
+def acento_por_palabra(texto: str, fonemas: str) -> list[dict]:
+    """Dice qué se oyó en cada «ll» y cada «y» del texto, y si fue el sonido rioplatense. Escribe los sonidos que
+    tendría que tener el texto, los empareja en orden con los que oyó el reconocedor y mira cuál quedó frente a
+    cada sitio. Un «sh» que cae en otro lado, como el de «show», no suma. Devuelve una ficha por sitio, en orden:
+    {"palabra", "sonido", "rioplatense"}. El sonido es None si en ese lugar no se oyó nada."""
+    esperados, oidos, hueco = sonidos_del_texto(texto), sonidos_oidos(fonemas), 0.7
+    n, m = len(esperados), len(oidos)
+    costo = [[j * hueco for j in range(m + 1)]] + [[(i + 1) * hueco] + [0.0] * m for i in range(n)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            juntos = costo[i - 1][j - 1] + _distancia(esperados[i - 1][0], oidos[j - 1][0])
+            costo[i][j] = min(juntos, costo[i - 1][j] + hueco, costo[i][j - 1] + hueco)
+    sitios, i, j = [], n, m
+    while i:  # desanda el camino más barato, del final al principio
+        if j and abs(costo[i][j] - costo[i - 1][j - 1] - _distancia(esperados[i - 1][0], oidos[j - 1][0])) < 1e-9:
+            i, j = i - 1, j - 1
+            oido = oidos[j][1]
+        elif j and abs(costo[i][j] - costo[i][j - 1] - hueco) < 1e-9:
+            j -= 1  # un sonido de más en el audio
+            continue
+        else:
+            i, oido = i - 1, None  # un sonido del texto que no se oyó
+        if esperados[i][0] == "Y":
+            sitios.append(
+                {"palabra": esperados[i][1], "sonido": oido, "rioplatense": bool(oido) and oido in RIOPLATENSES}
+            )
+    return sitios[::-1]
+
+
+def medir(rutas: list[str], texto: str | None = None, minimo: float = 0.0) -> int:
     """Escucha cada audio con un reconocedor de sonidos y muestra acento, tono y ritmo.
-    Un audio rioplatense que tenga «ll» o «y» tiene que dar sh mayor que cero."""
-    archivos = [a for r in rutas for a in _audios(r)]
+    Con un lote, o con el texto de lo que dice el audio, además controla el acento palabra por palabra: cuántas
+    de las «ll» y las «y» del texto sonaron rioplatenses, y qué se oyó en las que no."""
+    del_lote = _pares_del_lote(rutas, texto, "--texto")
+    if del_lote is not None:  # el acento se controla en las frases en español
+        archivos = [(f, t["texto"] if t.get("idioma", "Spanish") == "Spanish" else None) for f, t, _ in del_lote]
+    else:
+        archivos = [(a, texto) for r in rutas for a in _audios(r)]
     carpeta = MODELOS / "fonemas"
     if not (carpeta / "vocab.json").exists():
         raise Fallo(FALTAN_MODELOS)
@@ -666,7 +804,8 @@ def medir(rutas: list[str]) -> int:
 
     simbolo = {v: k for k, v in json.loads((carpeta / "vocab.json").read_text(encoding="utf-8")).items()}
     extractor, red = Wav2Vec2FeatureExtractor.from_pretrained(carpeta), Wav2Vec2ForCTC.from_pretrained(carpeta).eval()
-    for f in archivos:
+    flojas = 0
+    for f, guion in archivos:
         ficha = {"archivo": f.stem, "ruta": f.resolve().as_posix()}
         y, _ = librosa.effects.trim(librosa.load(f, sr=16000)[0], top_db=35)
         habla = sum(b - a for a, b in librosa.effects.split(y, top_db=32)) / 16000 if len(y) else 0
@@ -678,6 +817,13 @@ def medir(rutas: list[str]) -> int:
         fonemas = colapsar(ids, simbolo)
         dicho = "".join(fonemas)
         sh, ye = contar_acento(dicho)
+        control, nota = {}, ""
+        if guion is not None:
+            sitios = acento_por_palabra(guion, dicho)
+            bien = sum(s["rioplatense"] for s in sitios)
+            flojas += bool(sitios) and bien / len(sitios) < minimo
+            control = {"esperados": len(sitios), "rioplatenses": bien, "sitios": sitios}
+            nota = f"  acento {bien} de {len(sitios)}" + _sitios_fallados(sitios)
         tono = librosa.pyin(y, fmin=65, fmax=400, sr=16000)[0]
         tono = tono[~np.isnan(tono)]
         mediana = np.median(tono) if len(tono) else float("nan")
@@ -685,12 +831,22 @@ def medir(rutas: list[str]) -> int:
         silabas = sum(p[0] in "aeiouɐəɛɔɪʊ" for p in fonemas) / habla
         mostrar(
             f"{f.stem:18} {len(y) / 16000:5.1f} s  {mediana:3.0f} Hz  variación {variacion:.1f}  "
-            f"{silabas:.1f} síl/s  sh {sh}  y {ye}  {dicho}",
+            f"{silabas:.1f} síl/s  sh {sh}  y {ye}{nota}  {dicho}",
             {**ficha, "segundos": round(len(y) / 16000, 2), "tono_hz": _redondo(mediana, 1),
              "variacion_st": _redondo(variacion, 2), "silabas_s": round(silabas, 2), "sh": sh, "y": ye,
-             "fonemas": dicho},
+             **control, "fonemas": dicho},
         )  # fmt: skip
-    return 0
+    return 1 if flojas else 0
+
+
+def _sitios_fallados(sitios: list[dict]) -> str:
+    """Para leer de un vistazo en qué palabras no sonó el acento y qué se oyó ahí."""
+    fallados = [
+        f"{s['palabra']} «{s['sonido']}»" if s["sonido"] else f"{s['palabra']} sin sonido"
+        for s in sitios
+        if not s["rioplatense"]
+    ]
+    return f" ({', '.join(fallados)})" if fallados else ""
 
 
 def _redondo(valor, decimales: int) -> float | None:
@@ -882,8 +1038,17 @@ def _ordenes() -> argparse.ArgumentParser:
     o = orden("generar", lambda a: generar(a.lote, a.rehacer), "genera los audios del lote que falten")
     o.add_argument("lote", help="archivo JSON con las voces y las frases")
     o.add_argument("--rehacer", action="store_true", help="vuelve a generar las tomas cuyo texto, voz o semilla cambió")
-    o = orden("medir", lambda a: medir(a.rutas), "acento, tono y ritmo de cada audio")
-    o.add_argument("rutas", nargs="+", help="audios o carpetas; pueden ser relativas a la carpeta de salida")
+    o = orden("medir", lambda a: medir(a.rutas, a.texto, a.minimo), "acento, tono y ritmo de cada audio")
+    o.add_argument(
+        "rutas", nargs="+", help="un lote, o audios o carpetas que pueden ser relativas a la carpeta de salida"
+    )
+    o.add_argument("--texto", help="lo que dice el audio, para controlar el acento palabra por palabra sin un lote")
+    o.add_argument(
+        "--minimo",
+        type=float,
+        default=0.0,
+        help="sale con 1 si en alguna toma sonó rioplatense una parte menor de sus «ll» e «y», de 0 a 1",
+    )
     o = orden(
         "revisar",
         lambda a: revisar(a.ruta, a.guion, a.idioma, a.minimo),

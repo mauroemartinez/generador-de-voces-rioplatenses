@@ -4,6 +4,7 @@ Revisan las cuentas (acento, guion, duración, finales cortados), el control del
 La generación se prueba con un modelo de mentira que devuelve tomas armadas a mano.
 """
 
+import contextlib
 import json
 import re
 import subprocess
@@ -82,6 +83,62 @@ def test_contar_acento(fonemas, esperado):
     assert voces.contar_acento(fonemas) == esperado
 
 
+# --- El acento, palabra por palabra ---
+
+FRASE = "¿Vos querés que lleve la yerba?"
+# Lo que oyó el reconocedor en dos tomas de la misma voz: con la referencia completa y con solo el timbre.
+COMPLETA, TIMBRE = "bohkedekiʃevileʃerba", "boːskerʲeskʌjevʲiɭajerva"
+
+
+def clases(texto: str) -> str:
+    return "".join(clase for clase, _ in voces.sonidos_del_texto(texto))
+
+
+def test_sonidos_del_texto_marca_donde_se_nota_el_acento():
+    assert clases(FRASE) == "boskereskeYebelaYerba"
+    assert [palabra for _, palabra in voces.sonidos_del_texto(FRASE) if palabra] == ["lleve", "yerba"]
+    # La «y» suelta y la del final de palabra son vocales. La hache es muda. «ch», «qu», «gu» y «rr» son un sonido.
+    assert clases("Hoy hay guiso y churros, ¿quién quiere?") == "oiaigisoiCuroskienkiere"
+    assert clases("Un show en Shanghái") == "unSouenSangai"  # el «sh» escrito va aparte: no es un sitio del acento
+    assert clases("Deshacer el pingüino 3 veces") == "desaserelpinguinobeses"
+    assert clases("床前明月光") == ""
+
+
+def test_sonidos_oidos_separa_la_ch_y_saltea_las_marcas():
+    assert voces.sonidos_oidos("tʃaʊ") == [("C", "tʃ"), ("a", "a"), ("u", "ʊ")]
+    assert "".join(clase for clase, _ in voces.sonidos_oidos(TIMBRE)) == "boskereskaJebilaJerba"
+
+
+@pytest.mark.parametrize(
+    "texto, fonemas, esperado",
+    [
+        (FRASE, COMPLETA, [("lleve", "ʃ", True), ("yerba", "ʃ", True)]),
+        (FRASE, TIMBRE, [("lleve", "j", False), ("yerba", "j", False)]),
+        (FRASE, "bokeɾikisevilaɕerva", [("lleve", "s", False), ("yerba", "ɕ", True)]),  # dice cuál falló y qué se oyó
+        (FRASE, "boskeɾeskeʎeβelaʃeɾβa", [("lleve", "ʎ", False), ("yerba", "ʃ", True)]),
+        # Un «sh» que está en otra palabra no suma: antes alcanzaba con que hubiera uno en cualquier lado.
+        ("Vi un show en Shanghái y ya volví.", "biunʃowenʃaŋɡaiʃaβolβi", [("ya", "ʃ", True)]),
+        ("Vi un show en Shanghái y ya volví.", "biunʃowenʃaŋɡaiʝaβolβi", [("ya", "ʝ", False)]),
+        ("Vamos al shopping.", "bamosalʃopin", []),
+        ("Muchas llaves y un llavero.", "mutʃasʃaβesjunʃaβeɾo", [("llaves", "ʃ", True), ("llavero", "ʃ", True)]),
+        ("El llavero de la calle.", "eʎʃaβeɾoðelakaʃe", [("llavero", "ʃ", True), ("calle", "ʃ", True)]),
+        (
+            "Los reyes de mayo, con inyección.",
+            "losreʃesðemaʃokonindʒeksjon",
+            [("reyes", "ʃ", True), ("mayo", "ʃ", True), ("inyección", "ʒ", True)],
+        ),
+        ("Son 100 cajas y ya llegan.", "sonsjenkaxasiʃaʃeɣan", [("ya", "ʃ", True), ("llegan", "ʃ", True)]),
+        ("Hoy el rey y la ley.", "ojelrejilalej", []),
+        ("La calle", "lakae", [("calle", None, False)]),  # ahí no se oyó nada
+        ("Ya llegó.", "", [("ya", None, False), ("llegó", None, False)]),
+        ("", "ʃaʃa", []),
+    ],
+)
+def test_acento_por_palabra(texto, fonemas, esperado):
+    sitios = voces.acento_por_palabra(texto, fonemas)
+    assert [(s["palabra"], s["sonido"], s["rioplatense"]) for s in sitios] == esperado
+
+
 def test_colapsar_saca_repetidos_y_marcas():
     simbolo = {0: "<pad>", 1: "</s>", 5: "l", 7: "a"}
     assert voces.colapsar([0, 0, 5, 5, 5, 0, 7, 7, 1], simbolo) == ["l", "a"]
@@ -150,8 +207,12 @@ def test_elegir_modo():
 # --- El lote ---
 
 
-def test_el_ejemplo_del_repo_es_valido():
-    assert voces.validar_lote(EJEMPLO) == ([], [])
+@pytest.mark.parametrize("ejemplo", sorted(p.name for p in (RAIZ / "ejemplos").glob("*.json")))
+def test_los_ejemplos_del_repo_son_validos(ejemplo):
+    contenido = json.loads((RAIZ / "ejemplos" / ejemplo).read_text(encoding="utf-8"))
+    assert voces.validar_lote(contenido) == ([], [])
+    jsonschema = pytest.importorskip("jsonschema")
+    assert list(jsonschema.Draft202012Validator(ESQUEMA).iter_errors(contenido)) == []
 
 
 def test_lote_valido_con_todas_las_opciones(datos):
@@ -318,6 +379,8 @@ def test_pedidos_mal_hechos_salen_con_2(datos, capsys):
     assert correr("revisar", "no-existe") == 2  # falta el guion
     assert correr("parecido", "no-existe") == 2  # falta la voz
     assert correr("revisar", guardar(datos, lote()), "un guion") == 2  # con un lote, el guion sobra
+    assert correr("medir", guardar(datos, lote()), "--texto", "Hola.") == 2  # y el texto también
+    assert correr("medir", guardar(datos, lote())) == 2  # todavía no se generó ninguna toma
     assert correr("generar", guardar(datos, lote(voz="el"))) == 2  # no llega a cargar el modelo
     assert "usa la voz «el»" in capsys.readouterr().err
     for pedido in (["cantar"], ["generar"], ["validar", "a.json", "--rapido"]):
@@ -424,6 +487,7 @@ def test_generar_guarda_el_audio_y_lo_anota(datos, generador, capsys):
     ]
     anotada = json.loads(voces.REGISTRO.read_text(encoding="utf-8"))
     assert anotada["archivo"] == "demo/hola" and anotada["semilla"] == 7 and anotada["modo"] == "bloques"
+    assert anotada["memoria_mb"] == ficha["memoria_mb"] == voces.memoria_maxima_mb() > 5
 
 
 def test_generar_prueba_otra_semilla_si_la_frase_no_cierra_o_termina_cortada(datos, generador, capsys):
@@ -487,6 +551,101 @@ def test_generar_usa_idioma_y_solo_timbre(datos, generador):
     assert correr("generar", guardar(datos, dos)) == 0
     assert [p["language"] for p in modelo.pedidos] == ["Chinese", "Spanish"]
     assert [v["x_vector_only_mode"] for v in modelo.voces] == [True, False]  # una referencia por cada forma de copiar
+
+
+# --- Medir, con un reconocedor de mentira ---
+
+
+@pytest.fixture
+def reconocedor(datos, monkeypatch):
+    """Arma `medir` con un reconocedor de mentira. Devuelve una función que carga lo que va a oír en cada audio."""
+    cola, letras = [], sorted(set(COMPLETA + TIMBRE + "ɾβɕtwŋ"))
+    vocabulario = {"<pad>": 0} | {letra: n for n, letra in enumerate(letras, 1)}
+    (voces.MODELOS / "fonemas").mkdir(parents=True)
+    (voces.MODELOS / "fonemas" / "vocab.json").write_text(json.dumps(vocabulario), encoding="utf-8")
+
+    def red(**entrada):
+        ids = [i for letra in cola.pop(0) for i in (vocabulario[letra], 0)]  # con una marca entre sonido y sonido
+        return types.SimpleNamespace(logits=np.eye(len(vocabulario))[ids][None])
+
+    red.eval = lambda: red
+    de_fabrica = lambda fabricado: types.SimpleNamespace(from_pretrained=lambda carpeta: fabricado)  # noqa: E731
+    monkeypatch.setitem(sys.modules, "torch", types.SimpleNamespace(no_grad=contextlib.nullcontext))
+    monkeypatch.setitem(
+        sys.modules,
+        "transformers",
+        types.SimpleNamespace(
+            Wav2Vec2ForCTC=de_fabrica(red),
+            Wav2Vec2FeatureExtractor=de_fabrica(lambda y, **opciones: {"input_values": y}),
+        ),
+    )
+    efectos = types.SimpleNamespace(trim=lambda y, top_db: (y, None), split=lambda y, top_db: [(0, len(y))])
+    monkeypatch.setitem(
+        sys.modules,
+        "librosa",
+        types.SimpleNamespace(
+            load=lambda archivo, sr: (np.ones(2 * sr), sr),  # dos segundos de voz, diga lo que diga el archivo
+            effects=efectos,
+            pyin=lambda y, **opciones: (np.array([200.0, np.nan, 220.0]),),
+        ),
+    )
+    return lambda *oido: cola.extend(oido)
+
+
+@pytest.fixture
+def tres_tomas(datos, generador, capsys):
+    """Un lote ya generado: la misma frase con la referencia completa y con solo el timbre, y un verso en chino."""
+    tres = lote(texto=FRASE)
+    tres["tareas"] += [
+        {"voz": "ella", "archivo": "demo/timbre", "texto": FRASE, "solo_timbre": True},
+        {"voz": "ella", "archivo": "demo/verso", "texto": "床前明月光。", "idioma": "Chinese", "solo_timbre": True},
+    ]
+    generador(BUENA, BUENA, BUENA)
+    ruta = guardar(datos, tres)
+    assert correr("generar", ruta) == 0
+    capsys.readouterr()
+    return ruta
+
+
+def test_medir_controla_el_acento_de_cada_frase_del_lote(tres_tomas, reconocedor, capsys):
+    reconocedor(COMPLETA, TIMBRE, "tʃwaŋ")
+    assert correr("medir", tres_tomas, "--json") == 0
+    hola, timbre, verso = (json.loads(linea) for linea in capsys.readouterr().out.splitlines())
+    assert (hola["archivo"], hola["sh"], hola["y"], hola["esperados"], hola["rioplatenses"]) == ("hola", 2, 0, 2, 2)
+    assert hola["segundos"] == 2.0 and hola["tono_hz"] == 210.0 and hola["fonemas"] == COMPLETA
+    assert (timbre["sh"], timbre["y"], timbre["esperados"], timbre["rioplatenses"]) == (0, 0, 2, 0)
+    assert timbre["sitios"] == [
+        {"palabra": "lleve", "sonido": "j", "rioplatense": False},
+        {"palabra": "yerba", "sonido": "j", "rioplatense": False},
+    ]
+    assert "esperados" not in verso and "sitios" not in verso  # el acento se controla en las frases en español
+
+
+def test_medir_dice_en_que_palabra_fallo_y_sale_con_1_si_se_le_pide_un_minimo(tres_tomas, reconocedor, capsys):
+    reconocedor(COMPLETA, TIMBRE, "tʃwaŋ")
+    assert correr("medir", tres_tomas, "--minimo", "1") == 1
+    hola, timbre, verso = capsys.readouterr().out.splitlines()
+    assert hola.startswith("hola ") and hola.endswith(f"sh 2  y 0  acento 2 de 2  {COMPLETA}")
+    assert timbre.endswith(f"sh 0  y 0  acento 0 de 2 (lleve «j», yerba «j»)  {TIMBRE}")
+    assert verso.endswith("sh 0  y 0  tʃwaŋ")
+    reconocedor(COMPLETA, "bokeɾikisevilaɕerva", "tʃwaŋ")
+    assert correr("medir", tres_tomas, "--minimo", "0.5") == 0  # la mitad de los sitios alcanza
+    assert "acento 1 de 2 (lleve «s»)" in capsys.readouterr().out
+
+
+def test_medir_un_audio_suelto_con_su_texto_o_sin_el(tres_tomas, reconocedor, capsys):
+    reconocedor("laʃeɾβa", "laʃeɾβa", "lakae")
+    assert correr("medir", "demo/hola.wav", "--texto", "La yerba.", "--json") == 0
+    assert json.loads(capsys.readouterr().out)["sitios"] == [{"palabra": "yerba", "sonido": "ʃ", "rioplatense": True}]
+    assert correr("medir", "demo/hola.wav", "--json") == 0
+    assert "esperados" not in json.loads(capsys.readouterr().out)  # sin texto no hay con qué comparar
+    assert correr("medir", "demo/hola.wav", "--texto", "La calle.") == 0
+    assert "acento 0 de 1 (calle sin sonido)" in capsys.readouterr().out
+
+
+def test_medir_sin_los_modelos_explica_que_falta(tres_tomas, capsys):
+    assert correr("medir", tres_tomas) == 2
+    assert "faltan los modelos" in capsys.readouterr().err
 
 
 # --- El esquema y la documentación dicen lo mismo que el programa ---

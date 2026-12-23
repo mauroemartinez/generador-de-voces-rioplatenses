@@ -64,14 +64,18 @@
   .voz > div { display: grid; gap: 8px; align-content: start; }
   .voz audio { display: block; width: 100%; height: 40px; }
   .oido { color: #8D9AA8; font-size: .95rem; overflow-wrap: anywhere; line-height: 1.5; }
-  .oido b, .sonido b { color: #62D286; font-weight: 600; }
-  .voz.sonando .oido b { animation: late 1.1s ease-in-out infinite; }
+  .oido b { color: #62D286; font-weight: 600; }
+  .oido i { color: #EF6661; font-style: normal; font-weight: 600; }
+  .sonando .oido b, .sonando .oido i { animation: late 1.1s ease-in-out infinite; }
   @keyframes late { 50% { color: #F0EEE9; } }
   .cuenta { color: #8D9AA8; font-size: .92rem; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
-  .dos h3 { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif; font-size: .95rem; font-weight: 500; color: #BBC5D1; letter-spacing: 0; }
-  .sonido { font: 500 2.4rem/1.2 Newsreader, Georgia, serif; margin: 8px 0 6px; }
-  .sonido i { color: #EF6661; font-style: normal; font-weight: 600; }
+  .frase { font: 500 1.5rem/1.3 Newsreader, Georgia, serif; margin: 18px 0 8px; }
+  .par { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(235 245 255 / .12); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin-top: 10px; }
+  .toma { display: grid; gap: 8px; align-content: start; }
+  .toma h4 { margin: 0; font-size: .95rem; font-weight: 500; color: #BBC5D1; transition: color .3s; }
+  .toma.sonando h4 { color: #62D286; }
+  .toma audio { display: block; width: 100%; max-width: 420px; height: 40px; }
   ol { margin: 12px 0 0; padding-left: 1.2em; max-width: 80ch; color: #BBC5D1; }
   li { margin: 8px 0; }
   li::marker { color: #0da4cf; }
@@ -83,8 +87,8 @@
   footer p { max-width: 90ch; }
   @media (max-width: 900px) { .voz { grid-template-columns: 1fr; gap: 10px; } .voz h3 { line-height: 1.15; } .voz audio { max-width: 420px; } }
   @media (max-width: 760px) { .dos { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { main { padding: 20px 16px 48px; } .sonido { font-size: 2rem; } }
-  @media (prefers-reduced-motion: reduce) { .voz.sonando .oido b { animation: none; } }
+  @media (max-width: 520px) { main { padding: 20px 16px 48px; } .frase { font-size: 1.3rem; } }
+  @media (prefers-reduced-motion: reduce) { .sonando .oido b, .sonando .oido i { animation: none; } }
 </style>
 </head>
 <body>
@@ -103,7 +107,7 @@
         <h3>Victoria</h3>
         <div>
           <audio controls preload="metadata" src="muestras/victoria.mp3" aria-label="Victoria"></audio>
-          <p class="cuenta">2 sonidos rioplatenses y ninguno de «hierba».</p>
+          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
         </div>
         <div>
           <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
@@ -114,7 +118,7 @@
         <h3>Julieta</h3>
         <div>
           <audio controls preload="metadata" src="muestras/julieta.mp3" aria-label="Julieta"></audio>
-          <p class="cuenta">2 sonidos rioplatenses y ninguno de «hierba».</p>
+          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
         </div>
         <div>
           <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
@@ -125,7 +129,7 @@
         <h3>Clara</h3>
         <div>
           <audio controls preload="metadata" src="muestras/clara.mp3" aria-label="Clara"></audio>
-          <p class="cuenta">3 sonidos rioplatenses y ninguno de «hierba».</p>
+          <p class="cuenta">Sonó rioplatense en 3 de 3 palabras con «ll» o «y».</p>
         </div>
         <div>
           <p lang="es">«¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?»</p>
@@ -136,7 +140,7 @@
         <h3>Nicolás</h3>
         <div>
           <audio controls preload="metadata" src="muestras/nicolas.mp3" aria-label="Nicolás"></audio>
-          <p class="cuenta">2 sonidos rioplatenses y ninguno de «hierba».</p>
+          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
         </div>
         <div>
           <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
@@ -147,7 +151,7 @@
         <h3>Santiago</h3>
         <div>
           <audio controls preload="metadata" src="muestras/santiago.mp3" aria-label="Santiago"></audio>
-          <p class="cuenta">2 sonidos rioplatenses y ninguno de «hierba».</p>
+          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
         </div>
         <div>
           <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
@@ -160,26 +164,51 @@
 
   <section class="vidrio" aria-labelledby="medir">
     <h2 id="medir">Cómo sabemos que el acento salió bien</h2>
-    <p class="nota">Un transcriptor escribe «yerba» suene como suene, así que no sirve para controlar el acento. Un reconocedor de sonidos sí nota la diferencia. Esto es lo que oyó cuando el modelo dijo «la yerba».</p>
-    <div class="dos">
-      <div>
-        <h3>Si le describimos la voz</h3>
-        <p class="sonido">la<i>ʎ</i>eɾβa</p>
-        <p class="nota">Suena «hierba», con acento de España.</p>
+    <p class="nota">Un transcriptor escribe palabras y no dice cómo sonaron. Un reconocedor de sonidos sí. El programa ubica en el audio cada «ll» y cada «y» del texto y dice qué se oyó ahí, palabra por palabra.</p>
+    <p class="nota">Para probarlo, hicimos que el modelo dijera la misma frase con la misma voz de dos maneras. En una copia sólo el timbre de la grabación de referencia. En la otra copia también la forma de hablar.</p>
+    <p class="frase" lang="es">«¿Vos querés que lleve la yerba?»</p>
+      <div class="par">
+        <h3>Victoria</h3>
+        <div class="dos">
+        <div class="toma">
+          <h4>Sólo el timbre</h4>
+          <audio controls preload="metadata" src="comparacion/victoria-timbre.mp3" aria-label="Victoria, sólo el timbre"></audio>
+          <p class="oido">boːskerʲeskʌ<i>j</i>evʲiɭa<i>j</i>erva</p>
+          <p class="cuenta">Suena «hierba». Sonido rioplatense en 0 de 2 palabras.</p>
+        </div>
+        <div class="toma">
+          <h4>También la forma de hablar</h4>
+          <audio controls preload="metadata" src="comparacion/victoria-completa.mp3" aria-label="Victoria, también la forma de hablar"></audio>
+          <p class="oido">bokedeke<b>ʃ</b>evilea<b>ʃ</b>erba</p>
+          <p class="cuenta">Suena «sherba». Sonido rioplatense en 2 de 2 palabras.</p>
+        </div>
+        </div>
       </div>
-      <div>
-        <h3>Si le mostramos diez segundos de una persona argentina</h3>
-        <p class="sonido">la<b>ʃ</b>eɾβa</p>
-        <p class="nota">Suena «sherba», con acento rioplatense. Pasó con los 8 hablantes que probamos.</p>
+      <div class="par">
+        <h3>Santiago</h3>
+        <div class="dos">
+        <div class="toma">
+          <h4>Sólo el timbre</h4>
+          <audio controls preload="metadata" src="comparacion/santiago-timbre.mp3" aria-label="Santiago, sólo el timbre"></audio>
+          <p class="oido">boskerʲeski<i>j</i>ebʲila<i>j</i>erba</p>
+          <p class="cuenta">Suena «hierba». Sonido rioplatense en 0 de 2 palabras.</p>
+        </div>
+        <div class="toma">
+          <h4>También la forma de hablar</h4>
+          <audio controls preload="metadata" src="comparacion/santiago-completa.mp3" aria-label="Santiago, también la forma de hablar"></audio>
+          <p class="oido">bohkiɾiki<b>ʃ</b>ebila<b>ʃ</b>erva</p>
+          <p class="cuenta">Suena «sherba». Sonido rioplatense en 2 de 2 palabras.</p>
+        </div>
+        </div>
       </div>
-    </div>
+    <p class="nota" style="margin-top:20px">El acento viaja en la forma de hablar y no en el color de la voz. Un transcriptor, que es otro modelo, escribió «hierba» en las tomas con sólo el timbre y «yerba» en las otras. Si en vez de mostrarle una grabación le describimos la voz, también suena «hierba».</p>
   </section>
 
   <section class="vidrio" aria-labelledby="armado">
     <h2 id="armado">Cómo lo armamos</h2>
     <ol>
       <li><strong>Generar.</strong> El modelo escucha la grabación de referencia y dice el texto nuevo con esa voz y ese acento. Si no cierra la frase o corta la última palabra, el programa prueba otra toma solo.</li>
-      <li><strong>Medir el acento.</strong> Un reconocedor lista los sonidos de cada audio. Una frase con «ll» o «y» tiene que traer el sonido rioplatense.</li>
+      <li><strong>Medir el acento.</strong> Un reconocedor lista los sonidos de cada audio. El programa busca cada «ll» y cada «y» del texto y dice si ahí sonó rioplatense.</li>
       <li><strong>Revisar el guion.</strong> Un transcriptor escribe lo que oye y el programa lo compara con lo que tenía que decir.</li>
       <li><strong>Comparar la voz.</strong> A veces una frase sale sonando a otra persona. El programa compara cada toma con la grabación original, para elegir la que más se le parece.</li>
     </ol>
@@ -192,7 +221,7 @@
 <pre>python voces.py bajar                        <span># los modelos, una sola vez</span>
 python voces.py hablantes                    <span># 44 voces argentinas de referencia</span>
 python voces.py generar ejemplos/lote.json   <span># los audios</span>
-python voces.py medir ejemplo                <span># el acento, el tono y el ritmo</span></pre>
+python voces.py medir ejemplos/lote.json     <span># el acento, palabra por palabra</span></pre>
     <p class="nota" style="margin-top:14px">El código, la instalación y los problemas que encontramos están en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/README.es.md">GitHub</a>. Para manejarlo desde otro programa o desde un agente de IA, está la <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/reference.md">referencia</a>.</p>
   </section>
 
@@ -205,15 +234,15 @@ python voces.py medir ejemplo                <span># el acento, el tono y el rit
   </footer>
 </main>
 <script>
-  // Una voz por vez, y se marca la tarjeta de la que suena.
+  // Una voz por vez, y se marca la que suena.
   var audios = document.querySelectorAll("audio");
   audios.forEach(function (audio) {
     audio.addEventListener("play", function () {
       audios.forEach(function (otro) { if (otro !== audio) otro.pause(); });
-      audio.closest(".voz").classList.add("sonando");
+      audio.closest(".voz, .toma").classList.add("sonando");
     });
     ["pause", "ended"].forEach(function (evento) {
-      audio.addEventListener(evento, function () { audio.closest(".voz").classList.remove("sonando"); });
+      audio.addEventListener(evento, function () { audio.closest(".voz, .toma").classList.remove("sonando"); });
     });
   });
 </script>

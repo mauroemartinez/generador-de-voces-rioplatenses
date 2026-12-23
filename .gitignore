@@ -13,6 +13,7 @@ datos/
 *.webm
 # Muestras con licencia abierta, las únicas que se suben
 !docs/muestras/*.mp3
+!docs/comparacion/*.mp3
 # Notas y material propio
 privado/
 propias.json

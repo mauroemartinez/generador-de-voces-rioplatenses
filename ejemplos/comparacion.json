@@ -1,0 +1,14 @@
+{
+  "$schema": "../lote.schema.json",
+  "voces": {"victoria": "arf_08784", "clara": "arf_03349", "nicolas": "arm_07049", "santiago": "arm_02484"},
+  "tareas": [
+    {"voz": "victoria", "archivo": "comparacion/victoria-completa", "texto": "¿Vos querés que lleve la yerba?"},
+    {"voz": "victoria", "archivo": "comparacion/victoria-timbre", "texto": "¿Vos querés que lleve la yerba?", "solo_timbre": true},
+    {"voz": "clara", "archivo": "comparacion/clara-completa", "texto": "¿Vos querés que lleve la yerba?"},
+    {"voz": "clara", "archivo": "comparacion/clara-timbre", "texto": "¿Vos querés que lleve la yerba?", "solo_timbre": true},
+    {"voz": "nicolas", "archivo": "comparacion/nicolas-completa", "texto": "¿Vos querés que lleve la yerba?"},
+    {"voz": "nicolas", "archivo": "comparacion/nicolas-timbre", "texto": "¿Vos querés que lleve la yerba?", "solo_timbre": true},
+    {"voz": "santiago", "archivo": "comparacion/santiago-completa", "texto": "¿Vos querés que lleve la yerba?"},
+    {"voz": "santiago", "archivo": "comparacion/santiago-timbre", "texto": "¿Vos querés que lleve la yerba?", "solo_timbre": true}
+  ]
+}
