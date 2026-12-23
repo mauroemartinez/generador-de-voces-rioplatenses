@@ -13,7 +13,7 @@ By [GlobalAIze](https://www.globalaize.com). No per-minute fees, and your text n
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.14-ee4c2c?logo=pytorch&logoColor=white)
 [![license: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-[Listen](#listen) · [In plain words](#in-plain-words) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [For scripts and AI agents](#for-scripts-and-ai-agents) · [Problems](#problems-we-ran-into) · [Limits](#limits) · [Credits](#credits)
+[Listen](#listen) · [In plain words](#in-plain-words) · [How it works](#how-it-works) · [Install](#install) · [Usage](#usage) · [Under the hood](#under-the-hood) · [For scripts and AI agents](#for-scripts-and-ai-agents) · [Problems](#problems-we-ran-into) · [Limits](#limits) · [Credits](#credits)
 
 ![The model says la hierba when the accent is described and la sherba when it is shown](docs/preview-en.svg)
 
@@ -24,7 +24,7 @@ Open voice models speak Spanish, but usually with an accent from Spain or a neut
 This program shows the model about ten seconds of an Argentine person speaking. With that, it:
 
 1. **Generates** any text in that voice and accent.
-2. **Measures** whether the accent came out right, by looking at sounds instead of words.
+2. **Measures** the accent word by word: it finds each “ll” and each “y” of the text in the audio and says whether it sounded Rioplatense there.
 3. **Checks** that the audio says what the script asked for.
 4. **Compares** each take with the original voice, to spot the ones that drifted away from it.
 
@@ -36,7 +36,7 @@ You can use speakers from an open corpus or **your own voice**, recorded on a ph
 |---|---|---|
 | Reference | [OpenSLR 61](https://www.openslr.org/61/) or your recording | Provides the voice and the accent |
 | Generate | [Qwen3-TTS 1.7B](https://github.com/QwenLM/Qwen3-TTS) | Listens to the reference and says the new text |
-| Measure | [wav2vec2 phonemes](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) and librosa | Lists the sounds and computes pitch and pace |
+| Measure | [wav2vec2 phonemes](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft) and librosa | Lists the sounds, places them on the text and computes pitch and pace |
 | Check | [Whisper large-v3-turbo](https://github.com/SYSTRAN/faster-whisper) | Transcribes and compares with the script |
 | Compare | The speaker encoder of Qwen3-TTS | Says how close each take is to the reference |
 
@@ -47,6 +47,7 @@ You can use speakers from an open corpus or **your own voice**, recorded on a ph
 | Describing the voice | `laʎeɾβa` | Accent from Spain |
 | Showing an Argentine speaker | `laʃeɾβa` | Rioplatense accent in all 8 speakers tested |
 | Averaging the identity of two speakers | `laʎeɾβa` in 2 of 4 blends | The accent is lost: it travels in the recording |
+| Copying only the timbre of an Argentine speaker | `lajerba` | The accent is lost: it travels in the way of speaking. [You can hear it](#the-same-voice-with-and-without-the-accent) |
 
 The program implements the second method, the one that worked.
 
@@ -54,17 +55,49 @@ The program implements the second method, the one that worked.
 
 The [project page](https://mauroemartinez.github.io/generador-de-voces-rioplatenses/en.html) has the five voices with a player.
 
-| Voice | Sample | Corpus speaker | `sh` | `y` |
-|---|---|---|---|---|
-| Victoria | [victoria.mp3](docs/muestras/victoria.mp3) | `arf_08784` | 2 | 0 |
-| Julieta | [julieta.mp3](docs/muestras/julieta.mp3) | `arf_06136` | 2 | 0 |
-| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 3 | 0 |
-| Nicolás | [nicolas.mp3](docs/muestras/nicolas.mp3) | `arm_07049` | 2 | 0 |
-| Santiago | [santiago.mp3](docs/muestras/santiago.mp3) | `arm_02484` | 2 | 0 |
+| Voice | Sample | Corpus speaker | Accent |
+|---|---|---|---|
+| Victoria | [victoria.mp3](docs/muestras/victoria.mp3) | `arf_08784` | 2 of 2 |
+| Julieta | [julieta.mp3](docs/muestras/julieta.mp3) | `arf_06136` | 2 of 2 |
+| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 3 of 3 |
+| Nicolás | [nicolas.mp3](docs/muestras/nicolas.mp3) | `arm_07049` | 2 of 2 |
+| Santiago | [santiago.mp3](docs/muestras/santiago.mp3) | `arm_02484` | 2 of 2 |
 
-`sh` counts how many times the recognizer heard the Rioplatense sound of “ya”, “llegó” or “yerba”. `y` counts the sound of “hierba”. Reproduce it with `python voces.py medir docs/muestras`.
+“Accent” says in how many of the words with “ll” or “y” in the sentence the recognizer heard the Rioplatense sound: “ya”, “llegó” and “yerba”. Reproduce it like this:
+
+```powershell
+python voces.py medir docs/muestras/clara.mp3 --texto "¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?"
+```
+
+The other four samples say “Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.”
 
 These are synthetic voices. The names are made up: the corpus is anonymous. Nobody recorded these sentences.
+
+### The same voice, with and without the accent
+
+To see where the accent comes from, we generated the same sentence in the same voice in two ways: copying only the timbre of the recording (`solo_timbre`), and copying the way of speaking too. The sentence is “¿Vos querés que lleve la yerba?”. On the [project page](https://mauroemartinez.github.io/generador-de-voces-rioplatenses/en.html) you can play them side by side.
+
+| Voice | What it copies | Audio | What the recognizer heard | Accent | The transcriber wrote |
+|---|---|---|---|---|---|
+| Victoria | Only the timbre | [victoria-timbre.mp3](docs/comparacion/victoria-timbre.mp3) | `boːskerʲeskʌjevʲiɭajerva` | 0 of 2 | hierba |
+| Victoria | The way of speaking too | [victoria-completa.mp3](docs/comparacion/victoria-completa.mp3) | `bokedekeʃevileaʃerba` | 2 of 2 | yerba |
+| Santiago | Only the timbre | [santiago-timbre.mp3](docs/comparacion/santiago-timbre.mp3) | `boskerʲeskijebʲilajerba` | 0 of 2 | hierba |
+| Santiago | The way of speaking too | [santiago-completa.mp3](docs/comparacion/santiago-completa.mp3) | `bohkiɾikiʃebilaʃerva` | 2 of 2 | yerba |
+| Clara | Only the timbre | [clara-timbre.mp3](docs/comparacion/clara-timbre.mp3) | `boskireeskedʲevilaʑerva` | 1 of 2 | hierba |
+| Clara | The way of speaking too | [clara-completa.mp3](docs/comparacion/clara-completa.mp3) | `buhkerikisɵvilaserba` | 0 of 2 | yerba |
+| Nicolás | Only the timbre | [nicolas-timbre.mp3](docs/comparacion/nicolas-timbre.mp3) | `bɔkeɾekejevɪlaerba` | 0 of 2 | hierba |
+| Nicolás | The way of speaking too | [nicolas-completa.mp3](docs/comparacion/nicolas-completa.mp3) | `bokeɾɪkisevileserva` | 0 of 2 | yerba |
+
+In all four voices, the transcriber wrote “hierba” when the model copied only the timbre and “yerba” when it copied the way of speaking too. The word-by-word check says the same for Victoria and Santiago: 0 of 2 against 2 of 2. For Clara and Nicolás it does not. In their takes with the way of speaking, the recognizer wrote an “s” on those words, which does not count as Rioplatense. And in Clara's timbre-only take it heard the Rioplatense sound on “yerba”. The check depends on what the recognizer hears: a failed word is a reason to listen to the take, not a verdict.
+
+The numbers come from these same files:
+
+```powershell
+python voces.py medir docs/comparacion --texto "¿Vos querés que lleve la yerba?"
+python voces.py revisar docs/comparacion "¿Vos querés que lleve la yerba?"
+```
+
+To generate them again on your machine, run `python voces.py generar ejemplos/comparacion.json`.
 
 ## Install
 
@@ -90,18 +123,21 @@ python voces.py bajar                          # models, only once
 python voces.py hablantes                      # 44 Argentine references
 python voces.py validar ejemplos/lote.json     # checks the batch in a second
 python voces.py generar ejemplos/lote.json     # audio in datos/salida/
-python voces.py medir ejemplo                  # accent, pitch and pace
+python voces.py medir ejemplos/lote.json       # accent word by word, pitch and pace
 python voces.py revisar ejemplos/lote.json     # does it say what the script asked?
 python voces.py parecido ejemplos/lote.json    # does it sound like the same person?
 ```
 
-`medir` prints one line per audio. This is the line of one of the samples:
+`medir` prints one line per audio. These are two takes from [the comparison](#the-same-voice-with-and-without-the-accent):
 
 ```
-clara                6.9 s  226 Hz  variación 2.4  6.0 síl/s  sh 3  y 0  daledʒaʒeɣulaɾre…laʃeɾva…
+victoria-completa    1.5 s  221 Hz  variación 2.7  6.8 síl/s  sh 2  y 0  acento 2 de 2  bokedekeʃevileaʃerba
+victoria-timbre      1.8 s  232 Hz  variación 2.3  4.5 síl/s  sh 0  y 0  acento 0 de 2 (lleve «j», yerba «j»)  boːskerʲeskʌjevʲiɭajerva
 ```
 
-`sh` counts Rioplatense sounds and `y` counts the “hierba” ones. A sentence with “ll” or “y” should give `sh` above zero. The line ends with what the recognizer heard: “la sherba” is right there.
+`acento 2 de 2` means both words with “ll” or “y” sounded Rioplatense. When one fails, `medir` names it and shows what was heard there: a “j” is the sound of “hierba”. An “sh” that belongs to another word, like the one in “shopping”, does not count. The line ends with what the recognizer heard.
+
+`sh` and `y` are the counts for the whole audio, without looking at the text. They are all there is when you measure a folder without a batch. For a single audio, pass its text with `--texto`. With `--minimo 1`, `medir` exits with 1 if a word failed in any take.
 
 `revisar` gives a percentage: how much of the transcription matches the script. `parecido` gives a number from -1 to 1, to decide what to listen to again. In our runs, 23 of 29 takes scored between 0.40 and 0.87 against their own reference, and takes compared with another speaker scored between 0.13 and 0.35. The number also moves with the sentence and its intonation, so compare seeds of the same sentence: the one that scores far below its siblings deserves a second listen.
 
@@ -161,7 +197,19 @@ To choose by hand, set `VOCES_MODO`:
 $env:VOCES_MODO = "bloques"
 ```
 
+Every take has a fixed cost, so very short sentences do worse: eight takes of 1.4 to 3.7 seconds took between 39 and 68 seconds each, and 87 the one that needed a second seed. `generar` writes to `datos/salida/registro.jsonl` how long each take took (`computo_s`) and how much memory the program got to use (`memoria_mb`), so you can compare with your machine. On that laptop, with 16 GB, the program got to use 5.7 GB in a run of two takes and 6.0 GB in a run of eight.
+
 On a laptop, `$env:OMP_NUM_THREADS = 4` was faster than using every core. On Windows, the screen stays on while it generates, so the PC does not go to sleep.
+
+## Under the hood
+
+- **The accent is measured in sounds and located word by word.** `acento_por_palabra` writes down the sounds the text should have, pairs them in order with the ones the recognizer heard, and looks at what landed on each “ll” and each “y”. So an “sh” from “shopping” does not pass as accent, and when something fails you know in which word.
+- **A 1.7-billion-parameter model on a laptop with no graphics card.** The model ships in `bfloat16`. On a processor that cannot handle it natively every operation is emulated and takes forever, and converting everything to `float32` doubles the memory. `_por_bloques` leaves the large layers as they ship and converts 256 rows at a time, right before using them, into a buffer it reuses.
+- **It downloads only what it needs.** The corpus weighs 1.8 GB. `hablantes` reads the index of the archive and requests, by byte ranges, just three or four sentences per person.
+- **It picks the reference by what it says.** For each speaker it keeps the sentences with the most words with “y”, “ll” and voseo, because the model copies the accent it hears.
+- **It notices when a take went wrong.** If the model does not close the sentence or cuts the last word, `generar` tries up to four seeds and keeps the one that ends best.
+- **It can be repeated.** Models and libraries are pinned. On the same machine, the same task gives the same audio byte for byte. Every take is logged with its text, voice, seed, time and memory.
+- **It is tested without models.** More than 90 tests run in seconds with a stand-in model and a stand-in recognizer, on Windows and Linux.
 
 ## For scripts and AI agents
 
@@ -171,13 +219,15 @@ The program is built to be driven by another program, without reading the code:
 - **Fixed exit codes:** 0 done, 1 a check did not pass, 2 the request was wrong, 3 unexpected failure.
 - **`validar`** checks a batch in under a second, without loading models.
 - **[`lote.schema.json`](lote.schema.json)** describes the batch for editors and validators.
-- **`datos/salida/registro.jsonl`** records the text, voice and seed behind every take.
+- **`datos/salida/registro.jsonl`** records the text, voice and seed behind every take, how long it took and how much memory it used.
 
 Every field, the waiting times and what to do on each error are in the [reference](docs/reference.md).
 
 ## Problems we ran into
 
-- **The automatic check said everything was fine.** A transcriber writes “yerba” even when it sounds like “hierba”. That is why we measure sounds.
+- **The automatic check said everything was fine.** A transcriber writes words and does not say how they sounded: it can write “yerba” even when it sounds like “hierba”. That is why we measure sounds.
+- **One “sh” anywhere in the audio was enough.** A sentence with “shopping” passed the check even if “llegó” sounded like Spain. Now `medir` finds each “ll” and each “y” of the text and says what was heard there.
+- **Copying only the timbre is not enough.** With `solo_timbre` the voice keeps its colour and loses the accent: it says “hierba”. It is useful to make a voice speak another language, not for Rioplatense Spanish.
 - **The model sometimes does not stop and keeps babbling.** The program caps the length and tries another seed, up to four times.
 - **Several sentences together run into each other.** Generate one per file, try a few seeds and join them with a pause.
 - **Some sentences cut off the last word, or started with a piece of another one.** `agregar` leaves half a second of silence at the end of the recording. If a sentence still ends abruptly, `generar` tries another seed and keeps the one that ends best.
@@ -190,8 +240,9 @@ Every field, the waiting times and what to do on each error are in the [referenc
 
 ## Limits
 
-- It takes between 4 and 30 seconds per second of audio, depending on [the mode](#the-two-modes). Good for videos and demos, not for live conversation.
+- It takes between 4 and 30 seconds per second of audio, depending on [the mode](#the-two-modes), and longer for very short sentences. Good for videos and demos, not for live conversation.
 - The numbers help you discard takes. The last word belongs to someone who listens.
+- The word-by-word check depends on the sound recognizer. In two of the eight takes of [the comparison](#the-same-voice-with-and-without-the-accent) it wrote an “s” where the transcriber understood “lleve” and “yerba”, and in another it heard the Rioplatense sound where the transcriber wrote “hierba”. Between the WAV and the MP3 of the same take, a sound or two changed as well.
 - The voice comparison was tried on 29 short takes of seven voices and was not checked against listening tests. Use it as a guide to rank seeds.
 - There is no direct control over emotion.
 - If you publish audio made with OpenSLR 61 speakers, include the [credits](#credits). With your own recording this does not apply.
@@ -203,20 +254,22 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-They run in seconds and need neither the models nor PyTorch: generation is tested with a stand-in model that returns hand-made takes. GitHub runs them on every change, on Windows and Linux.
+They run in seconds and need neither the models nor PyTorch: generation is tested with a stand-in model that returns hand-made takes, and measuring with a stand-in recognizer. GitHub runs them on every change, on Windows and Linux.
 
 ## Structure
 
 ```
-voces.py               the whole program
-lote.schema.json       the batch format
-ejemplos/lote.json     two sentences to try
-tests/                 tests that run without models
-docs/reference.md      reference for scripts and AI agents
-docs/muestras/         five voices to listen to, CC BY-SA 4.0
-docs/index.html        the project page, with en.html in English
-requirements.txt       pinned dependencies
-datos/                 models and audio, never uploaded
+voces.py                   the whole program
+lote.schema.json           the batch format
+ejemplos/lote.json         two sentences to try
+ejemplos/comparacion.json  the same sentence with and without the accent
+tests/                     tests that run without models
+docs/reference.md          reference for scripts and AI agents
+docs/muestras/             five voices to listen to, CC BY-SA 4.0
+docs/comparacion/          the eight takes of the comparison, CC BY-SA 4.0
+docs/index.html            the project page, with en.html in English
+requirements.txt           pinned dependencies
+datos/                     models and audio, never uploaded
 ```
 
 ## Credits
@@ -225,7 +278,7 @@ Thanks to the volunteers in Buenos Aires who recorded the corpus, and to those w
 
 - **Corpus:** [Crowdsourced high-quality Argentinian Spanish speech data set, OpenSLR 61](https://www.openslr.org/61/). Copyright 2018, 2019 Google, Inc. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Paper:** Guevara-Rukoz et al., [Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech](https://www.aclweb.org/anthology/2020.lrec-1.801), LREC 2020.
-- **Changes:** the samples are new sentences, synthesized with Qwen3-TTS from those recordings, with adjusted loudness. Nicolás is slowed down by 8%.
+- **Changes:** the samples and the comparison takes are new sentences, synthesized with Qwen3-TTS from those recordings, with adjusted loudness. The Nicolás sample is slowed down by 8%. The comparison takes had the silence at both ends trimmed.
 
 The corpus authors are not involved in this project and do not endorse it.
 
@@ -235,4 +288,4 @@ If you use one of these voices, copy this next to your work:
 
 ## License
 
-The code is under [Apache 2.0](LICENSE). The audio in `docs/muestras/` is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models and recordings are downloaded from their source and have their own licenses.
+The code is under [Apache 2.0](LICENSE). The audio in `docs/muestras/` and `docs/comparacion/` is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models and recordings are downloaded from their source and have their own licenses.
