@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mauroemartinez/generador-de-voces-rioplatenses/main/lote.schema.json",
+  "title": "Lote de voces",
+  "description": "Las voces y las frases que genera `python voces.py generar`. Cada tarea es un audio. `python voces.py validar` revisa el lote sin cargar modelos.",
+  "type": "object",
+  "required": ["voces", "tareas"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "voces": {
+      "description": "Un nombre a elección para cada voz y el hablante al que apunta: uno del corpus, como arf_09799, o una voz sumada con `agregar`. `python voces.py listar` muestra los que hay.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "tareas": {
+      "description": "Una frase por tarea. Conviene una sola oración en cada una.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["voz", "archivo", "texto"],
+        "additionalProperties": false,
+        "properties": {
+          "voz": {
+            "description": "Uno de los nombres definidos en «voces».",
+            "type": "string",
+            "minLength": 1
+          },
+          "archivo": {
+            "description": "Dónde va el audio dentro de la carpeta de salida, sin extensión. Las subcarpetas se separan con /. No se puede repetir en el lote.",
+            "type": "string",
+            "pattern": "^(?!.*\\.([wW][aA][vV]|[mM][pP]3|[fF][lL][aA][cC])$)(?!(.*/)?\\.{1,2}(/|$))[^\\\\/:*?\"<>|]+(/[^\\\\/:*?\"<>|]+)*$",
+            "examples": ["demo/hola"]
+          },
+          "texto": {
+            "description": "Lo que tiene que decir. Los números, con letras. Las marcas y siglas, como suenan.",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "semilla": {
+            "description": "Cambiarla da otra toma del mismo texto. Si la frase no cierra o termina cortada, el programa prueba también las tres siguientes.",
+            "type": "integer",
+            "minimum": 0,
+            "default": 5
+          },
+          "idioma": {
+            "description": "El idioma del texto.",
+            "enum": ["Spanish", "English", "Chinese", "Portuguese", "French", "Italian", "German", "Japanese", "Korean", "Russian"],
+            "default": "Spanish"
+          },
+          "solo_timbre": {
+            "description": "Con true copia el color de la voz y no la forma de hablar de la referencia. Sirve para que una voz hable en otro idioma sin arrastrar el acento.",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  }
+}

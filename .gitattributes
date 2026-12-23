@@ -1,0 +1,4 @@
+# Los textos se guardan con fin de línea LF, en cualquier sistema.
+* text=auto eol=lf
+*.mp3 binary
+*.png binary

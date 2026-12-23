@@ -1,0 +1,5 @@
+# Para correr las pruebas y el control de estilo. No hacen falta PyTorch ni los modelos.
+pytest==9.2.0
+ruff==0.17.6
+numpy==2.5.5
+jsonschema==4.26.0

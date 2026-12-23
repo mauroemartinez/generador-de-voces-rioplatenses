@@ -12,7 +12,7 @@ datos/
 *.mp4
 *.webm
 # Muestras con licencia abierta, las únicas que se suben
-!muestras/*.mp3
+!docs/muestras/*.mp3
 # Notas y material propio
 privado/
 propias.json
@@ -21,3 +21,5 @@ propias.json
 __pycache__/
 .env
 desktop.ini
+.pytest_cache/
+.ruff_cache/

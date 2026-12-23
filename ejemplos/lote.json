@@ -1,4 +1,5 @@
 {
+  "$schema": "../lote.schema.json",
   "voces": {"narradora": "arf_09799", "narrador": "arm_05223"},
   "tareas": [
     {"voz": "narradora", "archivo": "ejemplo/yerba-ella", "texto": "¡Dale! Ya llegó la respuesta, y por suerte nadie se olvidó de la yerba."},
