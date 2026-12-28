@@ -75,6 +75,7 @@
   .toma { display: grid; gap: 8px; align-content: start; }
   .toma h4 { margin: 0; font-size: .95rem; font-weight: 500; color: #BBC5D1; transition: color .3s; }
   .toma.sonando h4 { color: #62D286; }
+  .grafico { display: block; width: 100%; max-width: 860px; height: auto; margin: 16px 0; }
   .toma audio { display: block; width: 100%; max-width: 420px; height: 40px; }
   ol { margin: 12px 0 0; padding-left: 1.2em; max-width: 80ch; color: #BBC5D1; }
   li { margin: 8px 0; }
@@ -129,11 +130,11 @@
         <h3>Clara</h3>
         <div>
           <audio controls preload="metadata" src="muestras/clara.mp3" aria-label="Clara"></audio>
-          <p class="cuenta">Rioplatense sound in 3 of 3 words with “ll” or “y”.</p>
+          <p class="cuenta">Rioplatense sound in 1 of 3 words with “ll” or “y”. The other two are doubtful.</p>
         </div>
         <div>
           <p lang="es">«¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?»</p>
-          <p class="oido">daled<b>ʒ</b>a<b>ʒ</b>eɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
+          <p class="oido">daledʒaʒeɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
         </div>
       </article>
       <article class="voz">
@@ -202,6 +203,10 @@
         </div>
       </div>
     <p class="nota" style="margin-top:20px">The accent travels in the way of speaking, not in the colour of the voice. A transcriber, which is a different model, wrote “hierba” for the timbre-only takes and “yerba” for the others. If we describe the voice instead of showing a recording, it also sounds like “hierba”.</p>
+    <h3 style="margin-top:28px">And who checks the check?</h3>
+    <p class="nota">We ran it on recordings of 115 people from Argentina, Colombia and Peru. The check we had counted almost the same share of Colombian words as of Argentine ones. We changed which sounds count and confirmed it on another 213 recordings, with the rule written before looking at them.</p>
+    <img class="grafico" src="calibracion-en.svg" width="860" height="470" loading="lazy" alt="Words counted as Rioplatense. Argentina: 70% with the previous criterion and 81% with the new one. Colombia: 65% and 0%. Peru: 17% and 0%.">
+    <p class="nota">It still misses about 20% of the Argentine words: one that fails is a reason to listen. The details are in <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/decisiones.md">the project decisions</a>, in Spanish.</p>
   </section>
 
   <section class="vidrio" aria-labelledby="armado">

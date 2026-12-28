@@ -59,11 +59,11 @@ En la [página del proyecto](https://mauroemartinez.github.io/generador-de-voces
 |---|---|---|---|
 | Victoria | [victoria.mp3](docs/muestras/victoria.mp3) | `arf_08784` | 2 de 2 |
 | Julieta | [julieta.mp3](docs/muestras/julieta.mp3) | `arf_06136` | 2 de 2 |
-| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 3 de 3 |
+| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 1 de 3 |
 | Nicolás | [nicolas.mp3](docs/muestras/nicolas.mp3) | `arm_07049` | 2 de 2 |
 | Santiago | [santiago.mp3](docs/muestras/santiago.mp3) | `arm_02484` | 2 de 2 |
 
-«Acento» dice en cuántas de las palabras con «ll» o «y» de la frase el reconocedor oyó el sonido rioplatense: «ya», «llegó» y «yerba». Lo repetís así:
+«Acento» dice en cuántas de las palabras con «ll» o «y» de la frase el reconocedor oyó el sonido rioplatense: «ya», «llegó» y «yerba». Lo repetís así: En «ya» y «llegó», de Clara, oyó una `ʒ`: así suena la variante sonora rioplatense, pero también la «y» de otros países. `medir` la marca como dudosa y no la suma.
 
 ```powershell
 python voces.py medir docs/muestras/clara.mp3 --texto "¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?"
@@ -83,12 +83,12 @@ Para ver de dónde sale el acento, generamos la misma frase con la misma voz de 
 | Victoria | También la forma de hablar | [victoria-completa.mp3](docs/comparacion/victoria-completa.mp3) | `bokedekeʃevileaʃerba` | 2 de 2 | yerba |
 | Santiago | Sólo el timbre | [santiago-timbre.mp3](docs/comparacion/santiago-timbre.mp3) | `boskerʲeskijebʲilajerba` | 0 de 2 | hierba |
 | Santiago | También la forma de hablar | [santiago-completa.mp3](docs/comparacion/santiago-completa.mp3) | `bohkiɾikiʃebilaʃerva` | 2 de 2 | yerba |
-| Clara | Sólo el timbre | [clara-timbre.mp3](docs/comparacion/clara-timbre.mp3) | `boskireeskedʲevilaʑerva` | 1 de 2 | hierba |
-| Clara | También la forma de hablar | [clara-completa.mp3](docs/comparacion/clara-completa.mp3) | `buhkerikisɵvilaserba` | 0 de 2 | yerba |
+| Clara | Sólo el timbre | [clara-timbre.mp3](docs/comparacion/clara-timbre.mp3) | `boskireeskedʲevilaʑerva` | 0 de 2 | hierba |
+| Clara | También la forma de hablar | [clara-completa.mp3](docs/comparacion/clara-completa.mp3) | `buhkerikisɵvilaserba` | 2 de 2 | yerba |
 | Nicolás | Sólo el timbre | [nicolas-timbre.mp3](docs/comparacion/nicolas-timbre.mp3) | `bɔkeɾekejevɪlaerba` | 0 de 2 | hierba |
-| Nicolás | También la forma de hablar | [nicolas-completa.mp3](docs/comparacion/nicolas-completa.mp3) | `bokeɾɪkisevileserva` | 0 de 2 | yerba |
+| Nicolás | También la forma de hablar | [nicolas-completa.mp3](docs/comparacion/nicolas-completa.mp3) | `bokeɾɪkisevileserva` | 2 de 2 | yerba |
 
-En las cuatro voces, el transcriptor escribió «hierba» cuando el modelo copió sólo el timbre y «yerba» cuando copió también la forma de hablar. El control por palabra dice lo mismo en Victoria y Santiago: 0 de 2 contra 2 de 2. En Clara y Nicolás, no. En sus tomas con la forma de hablar, el reconocedor anotó una «s» en esas palabras, que no cuenta como rioplatense. Y en la de Clara con sólo el timbre, oyó el sonido rioplatense en «yerba». El control depende de lo que oye el reconocedor: una palabra fallada es un motivo para escuchar la toma, no un veredicto.
+En las cuatro voces, el transcriptor escribió «hierba» cuando el modelo copió sólo el timbre y «yerba» cuando copió también la forma de hablar. El control por palabra dice lo mismo: 0 de 8 contra 8 de 8. No fue así desde el principio: hasta la versión 0.2.0, las tomas con acento de Clara y Nicolás daban 0 de 2. Fallaba el control, no el acento, y [así lo descubrimos](#probamos-el-control-con-personas-de-verdad). Una palabra fallada sigue siendo un motivo para escuchar la toma, no un veredicto.
 
 Los números salen de estos mismos audios:
 
@@ -98,6 +98,20 @@ python voces.py revisar docs/comparacion "¿Vos querés que lleve la yerba?"
 ```
 
 Para generarlos de nuevo en tu equipo, `python voces.py generar ejemplos/comparacion.json`.
+
+### Probamos el control con personas de verdad
+
+Un control que nadie controló no dice mucho. Le pasamos grabaciones de personas de las que se sabe cómo hablan: 44 argentinas, que tendrían que dar «sherba», y 71 de Colombia y Perú, que tendrían que dar «hierba».
+
+![Con el criterio anterior, el control daba por rioplatenses el 70 % de los sitios argentinos y el 65 % de los colombianos. Con el nuevo, el 81 % y el 0 %](docs/calibracion-es.svg)
+
+El control que teníamos no separaba a un argentino de un colombiano. Contaba como rioplatense la «y» fuerte de Colombia, que el reconocedor anota como `ʒ`, y como error el «sh» argentino que a veces anota como `s`. Cambiamos qué sonidos cuentan. Como el criterio nuevo salió de mirar esos datos, escribimos cuándo lo íbamos a dar por bueno y lo probamos con otras 213 grabaciones. Son las del gráfico.
+
+```powershell
+python experimentos/calibracion.py resumen --tanda 2    # rehace las cuentas, sin modelos
+```
+
+Las alternativas, lo que cuesta y lo que todavía no sabemos están en [las decisiones del proyecto](docs/decisiones.md).
 
 ## Instalación
 
@@ -133,7 +147,7 @@ victoria-completa    1.5 s  221 Hz  variación 2.7  6.8 síl/s  sh 2  y 0  acent
 victoria-timbre      1.8 s  232 Hz  variación 2.3  4.5 síl/s  sh 0  y 0  acento 0 de 2 (lleve «j», yerba «j»)  boːskerʲeskʌjevʲiɭajerva
 ```
 
-`acento 2 de 2` dice que las dos palabras con «ll» o «y» sonaron rioplatenses. Cuando una falla, `medir` la nombra y muestra qué se oyó ahí: una «j» es el sonido de «hierba». Un «sh» que está en otra palabra, como el de «shopping», no suma. Al final va lo que oyó el reconocedor.
+`acento 2 de 2` dice que las dos palabras con «ll» o «y» sonaron rioplatenses. Cuando una falla, `medir` la nombra y muestra qué se oyó ahí: una «j» es el sonido de «hierba», y una `ʒ` va marcada como dudosa. Un «sh» que está en otra palabra, como el de «shopping», no suma. Al final va lo que oyó el reconocedor.
 
 `sh` e `y` son las cuentas de todo el audio, sin mirar el texto. Son lo único que hay cuando se mide una carpeta sin lote. Para un audio suelto, el texto se pasa con `--texto`. Con `--minimo 1`, `medir` sale con 1 si en alguna toma falló una palabra.
 
@@ -202,6 +216,7 @@ En una notebook, `$env:OMP_NUM_THREADS = 4` rindió más que usar todos los núc
 ## Cómo está hecho
 
 - **El acento se mide en los sonidos y se ubica por palabra.** `acento_por_palabra` escribe los sonidos que tendría que tener el texto, los empareja en orden con los que oyó el reconocedor y mira qué quedó frente a cada «ll» y cada «y». Así un «sh» de «shopping» no pasa por acento, y cuando algo falla se sabe en qué palabra.
+- **El control se probó con personas.** 115 personas de tres países, con la regla escrita antes de mirar la segunda tanda. Una prueba automática avisa si un cambio lo empeora. Está en [las decisiones](docs/decisiones.md).
 - **Un modelo de 1.700 millones de parámetros en una notebook sin placa de video.** El modelo viene en `bfloat16`. En un procesador que no lo resuelve solo, cada cuenta se emula y tarda muchísimo, y pasar todo a `float32` duplica la memoria. `_por_bloques` deja las capas grandes como vienen y convierte de a 256 filas, justo antes de usarlas, sobre un espacio que se reutiliza.
 - **Baja lo justo.** El corpus pesa 1,8 GB. `hablantes` lee el índice del archivo comprimido y pide por rangos sólo tres o cuatro frases de cada persona.
 - **Elige la referencia por lo que dice.** De cada hablante se queda con las frases que más palabras con «y», «ll» y voseo tienen, porque el modelo copia el acento que escucha.
@@ -225,6 +240,7 @@ Cada campo, los tiempos de espera y qué hacer ante cada error están en la [ref
 
 - **El control automático decía que estaba todo bien.** Un transcriptor escribe palabras y no dice cómo sonaron: puede poner «yerba» aunque suene «hierba». Por eso se miden los sonidos.
 - **Alcanzaba con un «sh» en cualquier parte del audio.** Una frase con «shopping» pasaba el control aunque «llegó» sonara como en España. Ahora `medir` ubica cada «ll» y cada «y» del texto y dice qué se oyó ahí.
+- **El control confundía a un colombiano con un argentino.** Daba por rioplatenses el 65 % de las «ll» y las «y» colombianas. Lo vimos al [probarlo con personas de verdad](#probamos-el-control-con-personas-de-verdad), y cambiamos qué sonidos cuentan.
 - **Copiar sólo el timbre no alcanza.** Con `solo_timbre` la voz conserva su color y pierde el acento: dice «hierba». Sirve para que una voz hable otro idioma, no para el español rioplatense.
 - **El modelo a veces no corta y sigue balbuceando.** El programa limita la duración y prueba otra semilla, hasta cuatro veces.
 - **Varias oraciones juntas salen pegadas.** Conviene generar una por archivo, probar varias semillas y unirlas con una pausa.
@@ -240,7 +256,7 @@ Cada campo, los tiempos de espera y qué hacer ante cada error están en la [ref
 
 - Tarda entre 4 y 30 segundos por cada segundo de audio, según [el modo](#los-dos-modos), y más en las frases muy cortas. Sirve para videos y demos, no para conversar en vivo.
 - Los números ayudan a descartar. La última palabra es de alguien que escuche.
-- El control por palabra depende del reconocedor de sonidos. En dos de las ocho tomas de [la comparación](#la-misma-voz-con-y-sin-el-acento) anotó una «s» donde el transcriptor entendió «lleve» y «yerba», y en otra oyó el sonido rioplatense donde el transcriptor escribió «hierba». Entre el WAV y el MP3 de una misma toma también cambió algún sonido.
+- El control por palabra depende del reconocedor de sonidos. Se le escapa cerca de un 20 % de las «ll» y las «y» de personas argentinas, y no se probó con acentos de España, México ni Chile. Entre el WAV y el MP3 de una misma toma también cambió algún sonido.
 - El parecido de la voz se probó en 29 tomas cortas de siete voces y no se contrastó con pruebas de escucha. Tomalo como una guía para ordenar las semillas.
 - No hay control directo de la emoción.
 - Si publicás audio hecho con hablantes de OpenSLR 61, sumá los [agradecimientos](#agradecimientos). Con tu propia grabación no aplica.
@@ -261,8 +277,10 @@ voces.py                   el programa completo
 lote.schema.json           el formato del lote
 ejemplos/lote.json         dos frases para probar
 ejemplos/comparacion.json  la misma frase con y sin el acento
+experimentos/              la prueba del control con personas de verdad
 tests/                     pruebas que corren sin modelos
 docs/reference.md          referencia para scripts y agentes de IA
+docs/decisiones.md         por qué cada cosa es como es
 docs/muestras/             cinco voces para escuchar, CC BY-SA 4.0
 docs/comparacion/          las ocho tomas de la comparación, CC BY-SA 4.0
 docs/index.html            la página del proyecto, con en.html en inglés
@@ -275,6 +293,7 @@ datos/                     modelos y audios, no se sube
 A las personas voluntarias de Buenos Aires que grabaron el corpus, y a quienes lo publicaron.
 
 - **Corpus:** [Crowdsourced high-quality Argentinian Spanish speech data set, OpenSLR 61](https://www.openslr.org/61/). Copyright 2018, 2019 Google, Inc. Licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Para probar el control:** los corpus hermanos de [Colombia, OpenSLR 72](https://www.openslr.org/72/), y [Perú, OpenSLR 73](https://www.openslr.org/73/), con la misma licencia. Las tablas de `experimentos/` traen frases de los tres corpus y van bajo CC BY-SA 4.0.
 - **Artículo:** Guevara-Rukoz et al., [Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech](https://www.aclweb.org/anthology/2020.lrec-1.801), LREC 2020.
 - **Cambios:** las muestras y las tomas de la comparación son frases nuevas, sintetizadas con Qwen3-TTS a partir de esas grabaciones, con el volumen ajustado. La muestra de Nicolás está un 8 % más lenta. A las tomas de la comparación se les recortó el silencio de las puntas.
 
@@ -286,4 +305,4 @@ Si usás una de estas voces, copiá esto junto a tu publicación:
 
 ## Licencia
 
-El código está bajo [Apache 2.0](LICENSE). Los audios de `docs/muestras/` y `docs/comparacion/`, bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Los modelos y las grabaciones se bajan de su origen y tienen sus propias licencias.
+El código está bajo [Apache 2.0](LICENSE). Los audios de `docs/muestras/` y `docs/comparacion/` y las tablas de `experimentos/`, bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Los modelos y las grabaciones se bajan de su origen y tienen sus propias licencias.

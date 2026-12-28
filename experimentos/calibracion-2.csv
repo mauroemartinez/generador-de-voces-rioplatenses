@@ -1,0 +1,285 @@
+pais,genero,hablante,frase,texto,segundos,sitio,palabra,sonido,fonemas
+Argentina,female,arf_00295,arf_00295_00583549048,¿Es verdad que Estefanía no se lleva bien con Angelica?,2.69,1,lleva,ʃ,ehperðalɡetefaniːanaseʃevabjenkonaŋxelika
+Argentina,female,arf_00295,arf_00295_02051061628,No supo descifrar las huellas,2.24,1,huellas,ʃ,nosupoðesifɾaɾlehueʃas
+Argentina,female,arf_00295,arf_00295_01125880080,"Ya estamos a punto de aterrizar, falta un minuto",2.66,1,ya,ʃ,ʃastamosapuntojateɾrisaɾfaltaʊuminuto
+Argentina,female,arf_00610,arf_00610_00220369180,El problema es que no tenemos computadora para la escena ¿Nos podés ayudar?,3.52,1,ayudar,ʃ,elpɾalimɛkinotenemakompudaoɾapaɾelesenanapasaʃuar
+Argentina,female,arf_00610,arf_00610_00011690401,La película me llegó al corazón,1.73,1,llegó,ʃ,lapeliɡulameʃeolɡoɾason
+Argentina,female,arf_00610,arf_00610_00546762557,¿Me ayudás a buscar una tienda donde pueda comprarle un regalo a mi esposo?,3.33,1,ayudás,s,mesasaukarunatjennaðondepwakompɾallunrɵalamihposo
+Argentina,female,arf_01208,arf_01208_01830597065,Los cabecillas de la banda se escaparon a caballo,2.56,1,cabecillas,ʃ,lokaβeθiʃahðilavandasekaparonakaβaso
+Argentina,female,arf_01208,arf_01208_01830597065,Los cabecillas de la banda se escaparon a caballo,2.56,2,caballo,s,lokaβeθiʃahðilavandasekaparonakaβaso
+Argentina,female,arf_01208,arf_01208_01627226074,No pudo descifrar las huellas,1.6,1,huellas,ʃ,nopulɑðesifrarlehueʃas
+Argentina,female,arf_01208,arf_01208_01363092700,Se me estropearon los zapatos con la lluvia torrencial de ayer,2.72,1,lluvia,s,semetɾobjeɾuloθapadohkonesujadorrenθjalðeased
+Argentina,female,arf_01208,arf_01208_01363092700,Se me estropearon los zapatos con la lluvia torrencial de ayer,2.72,2,ayer,s,semetɾobjeɾuloθapadohkonesujadorrenθjalðeased
+Argentina,female,arf_01523,arf_01523_00132686756,La ciudad es bellísima y tan alegre,2.43,1,bellísima,ɕ,lasjuðalexweɕisimaitanaleɣɾe
+Argentina,female,arf_01523,arf_01523_00957228785,La calle está llena de hoyos,1.95,1,calle,ɕ,lakaɕeestaɕenaðeosos
+Argentina,female,arf_01523,arf_01523_00957228785,La calle está llena de hoyos,1.95,2,llena,ɕ,lakaɕeestaɕenaðeosos
+Argentina,female,arf_01523,arf_01523_00957228785,La calle está llena de hoyos,1.95,3,hoyos,s,lakaɕeestaɕenaðeosos
+Argentina,female,arf_01523,arf_01523_02138647868,No supo descifrar las huellas,2.08,1,huellas,ʃ,nosupoðesifɾaɾlahweʃas
+Argentina,female,arf_02121,arf_02121_01885695376,Los zapatos se estropearon con la lluvia torrencial de ayer,2.82,1,lluvia,ɕ,losapatosestɾopjaɾonkollaɕujatoɾɾenθjalʎaʃeɾ
+Argentina,female,arf_02121,arf_02121_01885695376,Los zapatos se estropearon con la lluvia torrencial de ayer,2.82,2,ayer,ʃ,losapatosestɾopjaɾonkollaɕujatoɾɾenθjalʎaʃeɾ
+Argentina,female,arf_02121,arf_02121_00587139308,Te quiero pedir seis cajas de atún y treinta paquetes con botellas de agua,3.81,1,botellas,ʃ,ekeɾopeiɾsaɪikaxaðedunitɾintapaɡeteskomoteʃaðjawa
+Argentina,female,arf_02121,arf_02121_01827627080,"Ayer llovió mucho, y llegue tarde a mi reunión",2.3,1,ayer,ʃ,aʃerʃoβjomutʃoiʃeɣetarðemironon
+Argentina,female,arf_02121,arf_02121_01827627080,"Ayer llovió mucho, y llegue tarde a mi reunión",2.3,2,llovió,ʃ,aʃerʃoβjomutʃoiʃeɣetarðemironon
+Argentina,female,arf_02121,arf_02121_01827627080,"Ayer llovió mucho, y llegue tarde a mi reunión",2.3,3,llegue,ʃ,aʃerʃoβjomutʃoiʃeɣetarðemironon
+Argentina,female,arf_02436,arf_02436_01017681078,Frida Kahlo estaba casada con el artista mexicano llamado Diego Rivera.,4.74,1,llamado,s,pɾiðakaʎoestaβakasaðakonelaɾtitamexikanosamaðoðieɣoɾɾiβeɾa
+Argentina,female,arf_02436,arf_02436_01392044046,Salma Hayek fue la actriz que interpretó a Frida Kahlo en la película.,4.48,1,hayek,j,salmaxajekfolaktɾixkeinteɾpɾetafɾiðakaʎoenlabelikuʎa
+Argentina,female,arf_02436,arf_02436_02132796581,"Che, ¿me ayudás a buscar una navaja suiza? Se la quiero regalar a un amigo para el cumpleaños.",5.47,1,ayudás,ʒ,temaʒuðasauhkaɾunanaβaxasuisatselakidorrɵalaɾunamiobarelkumpʎjanios
+Argentina,female,arf_02484,arf_02484_01600212475,¿Hay alguna teoría de que los crucigramas pueden ayudar a la vida sentimental?,3.55,1,ayudar,s,ajelunatjoriaðekelokrusiɡɾamahpuenasvaralaviasentimental
+Argentina,female,arf_02484,arf_02484_00163971166,El problema es que yo no quiero lavar los platos,2.14,1,yo,ʒ,elpɾovʎemehkeʒonokiɾolavarlohplatos
+Argentina,female,arf_02484,arf_02484_00401828693,¿Cuántas medallas ha ganado?,1.44,1,medallas,ʒ,kwantɐʁmiðaʒɐsaɣanaðo
+Argentina,female,arf_02485,arf_02485_01656499668,Hace once grados y llueve,1.54,1,llueve,ʃ,aseonseɡɾaðosiʃueβi
+Argentina,female,arf_02485,arf_02485_01942376957,Hace trece grados y llueve,1.66,1,llueve,ʃ,asitrʲeseɡradosiʃuevʲi
+Argentina,female,arf_02485,arf_02485_00992763516,Hace quince grados y llueve,1.7,1,llueve,ʃ,asekinseɣɾaðosiʃueβe
+Argentina,female,arf_03034,arf_03034_01953516030,El jeroglífico tiene un pez amarillo,2.02,1,amarillo,ɕ,elxeɾoɣelifikotinumpesamaɾiɕo
+Argentina,female,arf_03034,arf_03034_02044799463,Últimamente vi muchas bicicletas en la calle.,2.3,1,calle,ɕ,ultimamenteβimutʃahuisiɡlidasellakaɕe
+Argentina,female,arf_03034,arf_03034_01860351908,Si llueve no sé qué hacer.,1.44,1,llueve,ʒ,siʒeveɔinɔseɡeser
+Argentina,female,arf_03349,arf_03349_02094439618,La calle está llena de baches,1.89,1,calle,ʒ,lakaʒitaʒinauatʃis
+Argentina,female,arf_03349,arf_03349_02094439618,La calle está llena de baches,1.89,2,llena,ʒ,lakaʒitaʒinauatʃis
+Argentina,female,arf_03349,arf_03349_00392957659,La ciudad es bellísima y tan alegre,2.34,1,bellísima,ʒ,lasjuðaehweʒisimaɪtanɐleɣɾi
+Argentina,female,arf_03349,arf_03349_01198968496,El jeroglífico tiene un pez amarillo,2.66,1,amarillo,ʒ,elxiɾoɪlifikɔdeneumpesamaɾiʒɐ
+Argentina,female,arf_03397,arf_03397_00917285324,Tienen que llegar catorce minutos antes de la función para buscar las entradas,4.19,1,llegar,ʑ,tjinenkeʑeaɾkatoɾseminutosanteðelafunsjompaɾauxkaɾlasentɾaðas
+Argentina,female,arf_03397,arf_03397_00265872920,La granizada destruyó toda la plantación de lechuga,3.14,1,destruyó,ʑ,laɣɾanisaðehtɾuʑotolaplandasjondeledʒua
+Argentina,female,arf_03397,arf_03397_02079876268,"Ayer llovió mucho, y llegue tarde a mi reunión",2.53,1,ayer,s,ɐsersɔβjomutʃuʑeɣetarðemirraʊnjon
+Argentina,female,arf_03397,arf_03397_02079876268,"Ayer llovió mucho, y llegue tarde a mi reunión",2.53,2,llovió,s,ɐsersɔβjomutʃuʑeɣetarðemirraʊnjon
+Argentina,female,arf_03397,arf_03397_02079876268,"Ayer llovió mucho, y llegue tarde a mi reunión",2.53,3,llegue,ʑ,ɐsersɔβjomutʃuʑeɣetarðemirraʊnjon
+Argentina,female,arf_03398,arf_03398_01877178859,Hace dieciocho grados y llueve,1.82,1,llueve,ʃ,aseðiθiotʃoɣɾaðosiʃueβe
+Argentina,female,arf_03398,arf_03398_01238214947,Hace once grados y llueve,1.57,1,llueve,ʃ,aseonseɣɾaðosiʃueβe
+Argentina,female,arf_03398,arf_03398_00768485382,Hace dieciseis grados y llueve,1.76,1,llueve,ʃ,aseðisisehɾaðosiʃeβe
+Argentina,female,arf_03853,arf_03853_01712040707,La ciudad es bellísima y tan alegre,2.56,1,bellísima,ʃ,lasjaðeheʃisimaitanaʎeɣɾe
+Argentina,female,arf_03853,arf_03853_00269060783,El caballo está amarrado,1.54,1,caballo,s,lkaβasoitamarraðo
+Argentina,female,arf_03853,arf_03853_00493705671,"Ayer llovió mucho, y llegue tarde a mi reunión",2.59,1,ayer,s,aseɾsojomutʃoiseetaɾðjeamiɾɾeuɲon
+Argentina,female,arf_03853,arf_03853_00493705671,"Ayer llovió mucho, y llegue tarde a mi reunión",2.59,2,llovió,s,aseɾsojomutʃoiseetaɾðjeamiɾɾeuɲon
+Argentina,female,arf_03853,arf_03853_00493705671,"Ayer llovió mucho, y llegue tarde a mi reunión",2.59,3,llegue,s,aseɾsojomutʃoiseetaɾðjeamiɾɾeuɲon
+Argentina,female,arf_04310,arf_04310_01402717778,Tiene una película muy famosa que se llama Ojos Bien Cerrados,3.46,1,llama,ʃ,tenunabelikulamuifamosakeseʃamaoxosβeenseɾraðos
+Argentina,female,arf_04310,arf_04310_01367673465,La ciudad es bellísima y tan alegre,2.18,1,bellísima,ʃ,laθjoðehβeʃiθimaitanaleɣɾe
+Argentina,female,arf_04310,arf_04310_01650572027,¿Esa capacidad de memoria de la computadora es suficiente para lo que yo quiero?,4.29,1,yo,ʃ,esakapasiðaðememoɾjaðelakomputaðoɾaesufiθjentepaɾalokeʃokjeɾo
+Argentina,female,arf_04311,arf_04311_01132759390,Hace veinte grados y llueve,1.79,1,llueve,ʃ,aseβeinteɣɾaðosiʃuaβe
+Argentina,female,arf_04311,arf_04311_00175446489,Hace veintidos grados y llueve,1.73,1,llueve,ʃ,aseβintidoɣɾaðosiʃeβe
+Argentina,female,arf_04311,arf_04311_01837907848,Hace veintiun grados y llueve,1.86,1,llueve,ʃ,aseβintiuŋɡɾaðosiʃueβe
+Argentina,female,arf_04766,arf_04766_00817760471,La calle está llena de agujeros,1.6,1,calle,s,lakasestasenaðeuxeɾos
+Argentina,female,arf_04766,arf_04766_00817760471,La calle está llena de agujeros,1.6,2,llena,s,lakasestasenaðeuxeɾos
+Argentina,female,arf_04766,arf_04766_01583970936,¿Me ayudás a buscarle un local donde pueda comprarle un regalo a mi esposo?,3.42,1,ayudás,s,mesuaθauhkaɾlunlokaʎnepweðakompɾaɾlunɾeɣalamiehposo
+Argentina,female,arf_04766,arf_04766_02123655678,El caballo está atado,1.31,1,caballo,s,elkaasutataðo
+Argentina,female,arf_05223,arf_05223_02114936808,¿Me podés ayudar con el formulario?,1.86,1,ayudar,ʃ,mepoðesaʃuðakonelformulaɾjo
+Argentina,female,arf_05223,arf_05223_00887078536,Le puedes avisar a mi hermana que compre unas botellas de agua,3.3,1,botellas,ʃ,lebweðesaβisaɾamjeɾmanakekompɾeunahβoteʃaθeauwa
+Argentina,female,arf_05223,arf_05223_01372420434,No me acuerdo del nombre de la serie qué empecé a ver ayer,3.04,1,ayer,ʃ,nomjakweɾðoðellombɾeðelaseɾiekeempeseaβeɾaʃaɾ
+Argentina,female,arf_05679,arf_05679_01463815283,"Para la caída del cabello, tengo un nuevo champú",2.24,1,cabello,s,paɾelakaiðeelkaβesoteŋunoosampu
+Argentina,female,arf_05679,arf_05679_01576726536,Los cabecillas de la banda huyeron a caballo,2.34,1,cabecillas,ʎ,lokaβeθiʎaðelaβandauseɾonakaβaɕo
+Argentina,female,arf_05679,arf_05679_01576726536,Los cabecillas de la banda huyeron a caballo,2.34,2,huyeron,s,lokaβeθiʎaðelaβandauseɾonakaβaɕo
+Argentina,female,arf_05679,arf_05679_01576726536,Los cabecillas de la banda huyeron a caballo,2.34,3,caballo,ɕ,lokaβeθiʎaðelaβandauseɾonakaβaɕo
+Argentina,female,arf_05679,arf_05679_01669560936,La granizada destruyó toda la plantación de lechuga,2.82,1,destruyó,s,laɣɾaninsaðaðestɾusotoalaplandasjondeetʃua
+Argentina,female,arf_06136,arf_06136_01818357202,La próxima vez que vaya al supermercado voy a comprar ese queso,3.39,1,vaya,ʃ,lapɾoksimavekiβaʃalnsupermaɾkaðobojakombɾaɾisekeso
+Argentina,female,arf_06136,arf_06136_00088661393,Te recomiendo que uses pantalones mientras tengas esa herida en la rodilla,3.87,1,rodilla,ʃ,teɾrekomjendoɡusepandaljonesmindɾatenŋɡasesaeliðelaroðiʃa
+Argentina,female,arf_06136,arf_06136_01315563497,¿Le cayó alguna sustancia irritante?,2.37,1,cayó,ʃ,lekaʃoalunasustanθeirritande
+Argentina,female,arf_06592,arf_06592_00738490658,El jeroglífico tiene un pez amarillo,2.34,1,amarillo,ʃ,elxeɾoɣlifikotjeneumpesamaɾiʃo
+Argentina,female,arf_06592,arf_06592_01872237665,No supo descifrar las huellas,1.89,1,huellas,ʃ,nosupoðesifɾallaheʃas
+Argentina,female,arf_06592,arf_06592_01218528380,"Vientos y tormentas todo el día, lleve un buen paraguas, por ahí un impermeable",4.48,1,lleve,ɕ,βjentositoɾmentastoðelliaɕeβeumbwempaɾawaspoɾajunimpeɾmeaβeʎe
+Argentina,female,arf_07049,arf_07049_00925376533,Los zapatos se estropearon con la lluvia torrencial de ayer,3.01,1,lluvia,ɣ,losapatosestɾopjaɾonkolaɣujatoɾɾenθjalðeaɕaɾ
+Argentina,female,arf_07049,arf_07049_00925376533,Los zapatos se estropearon con la lluvia torrencial de ayer,3.01,2,ayer,ɕ,losapatosestɾopjaɾonkolaɣujatoɾɾenθjalðeaɕaɾ
+Argentina,female,arf_07049,arf_07049_01542873752,Ayer vi a una amiga que no veía desde la primaria.,2.85,1,ayer,s,aseɾβiaunamiɣakenoβeaðeθelapɾimaɾja
+Argentina,female,arf_07049,arf_07049_00350882716,Te recomiendo que veas las películas de Fellini.,2.46,1,fellini,l,taɾɾekomjendokeβealapelikulahðefelini
+Argentina,female,arf_07060,arf_07060_00208056183,Los cabecillas de la banda huyeron a caballo,2.5,1,cabecillas,,lokaβeθiahilaβandauʃeɾonakaβaʃo
+Argentina,female,arf_07060,arf_07060_00208056183,Los cabecillas de la banda huyeron a caballo,2.5,2,huyeron,ʃ,lokaβeθiahilaβandauʃeɾonakaβaʃo
+Argentina,female,arf_07060,arf_07060_00208056183,Los cabecillas de la banda huyeron a caballo,2.5,3,caballo,ʃ,lokaβeθiahilaβandauʃeɾonakaβaʃo
+Argentina,female,arf_07060,arf_07060_01357846787,Lo interesante de su educación es que ella no quería ser profesora quería ser cineasta,5.02,1,ella,ɕ,luinteɾesanteesulukasjonekeɕenokeliaseɾpɾofisoɾakeliaseɾsiniahta
+Argentina,female,arf_07060,arf_07060_02058774390,La película me llegó al corazón,1.66,1,llegó,ʃ,lapelikulameʃiwalkoɾasom
+Argentina,female,arf_07505,arf_07505_01206742164,Los zapatos se estropearon con la lluvia torrencial de ayer,2.88,1,lluvia,s,losapatosestɾopeɾoŋkolasuβjatoɾenθjaʎaʑaɾ
+Argentina,female,arf_07505,arf_07505_01206742164,Los zapatos se estropearon con la lluvia torrencial de ayer,2.88,2,ayer,ʑ,losapatosestɾopeɾoŋkolasuβjatoɾenθjaʎaʑaɾ
+Argentina,female,arf_07505,arf_07505_00630295337,El Llano en Llamas es un clásico de Juan Rulfo,2.82,1,llano,s,elsanonsamasesunklasikoðexwanɾulfa
+Argentina,female,arf_07505,arf_07505_00630295337,El Llano en Llamas es un clásico de Juan Rulfo,2.82,2,llamas,s,elsanonsamasesunklasikoðexwanɾulfa
+Argentina,female,arf_07505,arf_07505_00178083101,¿Me ayudas a cambiar las bujías del coche?,2.02,1,ayudas,ʃ,meʃuðasakamjalahvuxiaðelauto
+Argentina,female,arf_07508,arf_07508_01469812724,Quiero averiguar cómo se llama un director de orquesta,2.53,1,llama,ʒ,kiraveɾiwarkomoseʒamaundiɾektɔrdarketa
+Argentina,female,arf_07508,arf_07508_01511866130,Te quiero pedir ocho cajas de papel higiénico y treinta de toallas no desechables,4.67,1,toallas,r,tekiɾopeðiɾotʃokaxahepapelixenikoitɾeintaðetwar̝anoesedʒaβeles
+Argentina,female,arf_07508,arf_07508_00437807945,La película me llegó al corazón,1.73,1,llegó,s,lapelikulamesewalkoɾason
+Argentina,female,arf_07973,arf_07973_00623242846,La calle está llena de pozos,1.82,1,calle,s,laɡasetasenaðeposos
+Argentina,female,arf_07973,arf_07973_00623242846,La calle está llena de pozos,1.82,2,llena,s,laɡasetasenaðeposos
+Argentina,female,arf_07973,arf_07973_01800125091,Los corazones de pollo son una delicia,2.88,1,pollo,ʃ,loxkoɾasoneðepoʃosonunaðeliθja
+Argentina,female,arf_07973,arf_07973_00392782442,El caballo está amarrado,1.86,1,caballo,s,elkaβaswestamaɾɾaðo
+Argentina,female,arf_08421,arf_08421_01758511903,Los corazones de pollo son una delicia,2.11,1,pollo,ʒ,lokoɾasoneðepoʒosonmnaðelisja
+Argentina,female,arf_08421,arf_08421_01988138279,Yo nací ese mismo año.,1.6,1,yo,ʃ,ʃoɾnasiesemihmoaɲo
+Argentina,female,arf_08421,arf_08421_00891618646,"Ayer llovió mucho, y llegue tarde a mi reunión",2.69,1,ayer,z,ɐzeɾsoβjomutʃoiseɣetaɾðamiromnjon
+Argentina,female,arf_08421,arf_08421_00891618646,"Ayer llovió mucho, y llegue tarde a mi reunión",2.69,2,llovió,s,ɐzeɾsoβjomutʃoiseɣetaɾðamiromnjon
+Argentina,female,arf_08421,arf_08421_00891618646,"Ayer llovió mucho, y llegue tarde a mi reunión",2.69,3,llegue,s,ɐzeɾsoβjomutʃoiseɣetaɾðamiromnjon
+Argentina,female,arf_08784,arf_08784_00274312786,Llevo unos meses a dieta pero se me antojo una pizza,2.85,1,llevo,ʃ,ʃeβounohmesesaðijetapeɾosemjantoxonapisa
+Argentina,female,arf_08784,arf_08784_01924686899,Los repollitos de Bruselas no me gustan,2.59,1,repollitos,ɕ,lohrepoɕitaðeβɾuselasnomeutan
+Argentina,female,arf_08784,arf_08784_00335852907,No supo descifrar las huellas,1.92,1,huellas,ʃ,nosupoðesifɾaɾlahueʃas
+Argentina,female,arf_08886,arf_08886_01627204957,No supo descifrar las huellas,1.6,1,huellas,ʃ,nosuboðesipɾalahweʃas
+Argentina,female,arf_08886,arf_08886_01030719451,El Llano en Llamas es un clásico de Juan Rulfo,2.5,1,llano,ʃ,elʃanenʃamasesuŋɡlasikoxwanrulfo
+Argentina,female,arf_08886,arf_08886_01030719451,El Llano en Llamas es un clásico de Juan Rulfo,2.5,2,llamas,ʃ,elʃanenʃamasesuŋɡlasikoxwanrulfo
+Argentina,female,arf_08886,arf_08886_00210761553,Quiero saber como se llama un director de orquesta,2.69,1,llama,ɕ,kirɔsavɛrkomoseɕamaundiɾektɔrðarɡehta
+Argentina,female,arf_09334,arf_09334_00671517036,La película me llegó al corazón,1.57,1,llegó,ɕ,lapelikulameɕeɣalkoɾason
+Argentina,female,arf_09334,arf_09334_00579612451,¿Has visto alguna vez una pantalla trasparente?,2.18,1,pantalla,ʃ,ahpihtolɣunavesunapantaʃadraparente
+Argentina,female,arf_09334,arf_09334_00003401874,"Ayer llovió mucho, y llegue tarde a mi reunión",2.43,1,ayer,ɕ,aɕeɾʃeβjomutʃoiɕeɣetaɾðemiraunijon
+Argentina,female,arf_09334,arf_09334_00003401874,"Ayer llovió mucho, y llegue tarde a mi reunión",2.43,2,llovió,ʃ,aɕeɾʃeβjomutʃoiɕeɣetaɾðemiraunijon
+Argentina,female,arf_09334,arf_09334_00003401874,"Ayer llovió mucho, y llegue tarde a mi reunión",2.43,3,llegue,ɕ,aɕeɾʃeβjomutʃoiɕeɣetaɾðemiraunijon
+Argentina,female,arf_09697,arf_09697_01157035471,El jeroglífico tiene un pez amarillo,1.82,1,amarillo,ʃ,elkeɾoɡlifikotinumpesamaɾiʃo
+Argentina,female,arf_09697,arf_09697_01031433963,Si te duele mucho la cabeza podés tomarte un té de manzanilla.,2.85,1,manzanilla,ɕ,siteðβelemutʃolakaβesapoestomaɾtjunteðemansaniɕa
+Argentina,female,arf_09697,arf_09697_01283063308,El procesador es más lento en una computadora Dell que con una Mac.,3.26,1,dell,l,elpɾosesaðoɾehmahlentuenunakomputaðoɾaðelkekonunamak
+Argentina,female,arf_09799,arf_09799_00993784821,"Necesito que me ayudes a buscar centros de reciclaje, tengo mucho cartón",4.67,1,ayudes,s,nesesidoɡemjasuesaβuxkaɾossendɾoðeɾrasiɡlaxeteŋŋomutʃokaɾaton
+Argentina,female,arf_09799,arf_09799_01179960818,Tiene una película muy famosa que se llama La Vuelta al Mundo en Ochenta Días,4.26,1,llama,ʒ,tinunapeliɡulamujfamosakeseʒamaʎaweltalmundonotʃentaðias
+Argentina,female,arf_09799,arf_09799_00802274672,Los corazones de pollo son una delicia,2.43,1,pollo,ʒ,lokoɾasonehepoʒosonunaðelisia
+Argentina,male,arm_00610,arm_00610_00735751810,La calle está llena de pozos,1.89,1,calle,s,lakaseetaɕinaeposos
+Argentina,male,arm_00610,arm_00610_00735751810,La calle está llena de pozos,1.89,2,llena,ɕ,lakaseetaɕinaeposos
+Argentina,male,arm_00610,arm_00610_01962111017,La película me llegó al corazón,1.95,1,llegó,s,lapeɾikulameseɣolkoɾason
+Argentina,male,arm_00610,arm_00610_00282879796,Los zapatos se estropearon con la lluvia torrencial de ayer,3.36,1,lluvia,s,losapatosseetɾopeɾonkonlasujatoɾɾenθjalleaɕaɾ
+Argentina,male,arm_00610,arm_00610_00282879796,Los zapatos se estropearon con la lluvia torrencial de ayer,3.36,2,ayer,ɕ,losapatosseetɾopeɾonkonlasujatoɾɾenθjalleaɕaɾ
+Argentina,male,arm_01523,arm_01523_00372393755,No supo descifrar las huellas,1.54,1,huellas,ʃ,nosupoesivralahweʃas
+Argentina,male,arm_01523,arm_01523_01427297898,El Llano en Llamas es un clásico de Juan Rulfo,2.4,1,llano,ʃ,elʃanonʃamasesumklasikoðexwanɾulfo
+Argentina,male,arm_01523,arm_01523_01427297898,El Llano en Llamas es un clásico de Juan Rulfo,2.4,2,llamas,ʃ,elʃanonʃamasesumklasikoðexwanɾulfo
+Argentina,male,arm_01523,arm_01523_01845045037,El caballo está amarrado,1.18,1,caballo,ʃ,elkaʊwaʃetamarral
+Argentina,male,arm_02484,arm_02484_01622388083,El piyama de rayas es azul,1.98,1,piyama,ɕ,elpiɕamaðeɾɾaʃasesasul
+Argentina,male,arm_02484,arm_02484_01622388083,El piyama de rayas es azul,1.98,2,rayas,ʃ,elpiɕamaðeɾɾaʃasesasul
+Argentina,male,arm_02484,arm_02484_00341942551,¿Me podés por favor enviar algún link de la película por si yo me animo a verla?,4.0,1,yo,ʃ,mepoðeporfaoɾembjaɾalɣunliŋkdelapelikulaporsiʃomanimoverla
+Argentina,male,arm_02484,arm_02484_01852883028,No supo descifrar las huellas,1.92,1,huellas,ʃ,nosupoðesifɾaɾlahuweʃas
+Argentina,male,arm_03397,arm_03397_01047950469,La película me llegó al corazón,2.27,1,llegó,ʃ,lapiɾiɡulameʃiɡalkoɾason
+Argentina,male,arm_03397,arm_03397_00324176167,"Ayer llovió mucho, y llegue tarde a mi reunión",2.05,1,ayer,ɕ,aɕersojomuːtʃoiɕeetarðamirrenjan
+Argentina,male,arm_03397,arm_03397_00324176167,"Ayer llovió mucho, y llegue tarde a mi reunión",2.05,2,llovió,s,aɕersojomuːtʃoiɕeetarðamirrenjan
+Argentina,male,arm_03397,arm_03397_00324176167,"Ayer llovió mucho, y llegue tarde a mi reunión",2.05,3,llegue,ɕ,aɕersojomuːtʃoiɕeetarðamirrenjan
+Argentina,male,arm_03397,arm_03397_01722169821,Para hacer esa receta necesitás una cebolla y dos dientes de ajo,3.55,1,cebolla,ʃ,paɾaseɾesaɾɾeθetaneʑiðasunaseβoʃaiðoðjenteðjaxo
+Argentina,male,arm_04310,arm_04310_01571233337,"Yo me dedico al teatro, nunca estudie cine",2.62,1,yo,s,sumiðikwelteadronunɡetuðiesine
+Argentina,male,arm_04310,arm_04310_01476608129,La película me llegó al corazón,1.92,1,llegó,s,lapelikulamesiɣolkoɾason
+Argentina,male,arm_04310,arm_04310_00403055305,El pijama de rayas es azul,2.14,1,rayas,θ,elpiɕamaðeɾɾaθasesasul
+Argentina,male,arm_05223,arm_05223_01718028691,¿Cómo se llama el presidente de Francia?,1.95,1,llama,ʒ,kumuseʒamelpɾeθjenteðefranθja
+Argentina,male,arm_05223,arm_05223_01969046269,Los cabecillas de la banda huyeron a caballo,2.59,1,cabecillas,s,lokaβesisosðelaβandaudʒeɾonakaβaʒo
+Argentina,male,arm_05223,arm_05223_01969046269,Los cabecillas de la banda huyeron a caballo,2.59,2,huyeron,ʒ,lokaβesisosðelaβandaudʒeɾonakaβaʒo
+Argentina,male,arm_05223,arm_05223_01969046269,Los cabecillas de la banda huyeron a caballo,2.59,3,caballo,ʒ,lokaβesisosðelaβandaudʒeɾonakaβaʒo
+Argentina,male,arm_05223,arm_05223_01182581447,El procesador es más lento en una computadora Dell que con una Mac.,3.23,1,dell,l,ilprusesorehmahlentonunakomputoɾaðeelkekununamak
+Argentina,male,arm_06136,arm_06136_01539535869,Los corazones de pollo son una delicia,2.56,1,pollo,ʃ,lokoɾasoneθepoʃosonunaðeliθja
+Argentina,male,arm_06136,arm_06136_01862700243,El pijama de rayas es azul,2.08,1,rayas,ɕ,elpiɕamaðeɾɾaɕasesasul
+Argentina,male,arm_06136,arm_06136_00987575436,La granizada destruyó toda la plantación de lechuga,3.33,1,destruyó,ɕ,laɣɾanisaðaðestɾuɕotoðalaplantasjonðeletʃua
+Argentina,male,arm_07049,arm_07049_00063927104,La ciudad es bellísima y tan alegre,1.79,1,bellísima,ʃ,lasjeeveʃisimaitanaleɡre
+Argentina,male,arm_07049,arm_07049_00351975889,Yo quiero comer pavo pero nadie más quiere,2.05,1,yo,s,sukiɾokomeɾpaβopiɾonajemaxkeɾe
+Argentina,male,arm_07049,arm_07049_01781282543,"Yo no sé andar en bici, ahí te dan cursos",2.11,1,yo,ʃ,ʃenasjendaɾembisiedeaŋkuɾsas
+Argentina,male,arm_07508,arm_07508_00847686202,El Llano en Llamas es un clásico de Juan Rulfo,2.94,1,llano,ʃ,elʃanoenʃamasesunklasiɡwexwanɾɾrufo
+Argentina,male,arm_07508,arm_07508_00847686202,El Llano en Llamas es un clásico de Juan Rulfo,2.94,2,llamas,ʃ,elʃanoenʃamasesunklasiɡwexwanɾɾrufo
+Argentina,male,arm_07508,arm_07508_01565956193,"Che, ¿me ayudás a buscar una navaja suiza? Se la quiero regalar a un amigo para el cumpleaños.",3.71,1,ayudás,ʒ,tʃemeʒosoxkonanaoxasfisasilaɡiɾoɾreɣalaɾunamiobaɾikumblaɲos
+Argentina,male,arm_07508,arm_07508_01740208717,Frida Kahlo estaba casada con el artista mexicano llamado Diego Rivera.,4.1,1,llamado,ʒ,friaɡalehtaɡasaɡuelaratitamihiɡanoʒamaðodiorriβeɾa
+Argentina,male,arm_08421,arm_08421_02142369649,"Si tenés con que anotar, yo te voy a ir dando la receta",3.01,1,yo,ʃ,sidenehkonkenodarʃodevojeirðandolareseda
+Argentina,male,arm_08421,arm_08421_00583158069,El Llano en Llamas es un clásico de Juan Rulfo,3.17,1,llano,ʃ,eliʃanoenʃamasesunklasikoðexwanɾrolfo
+Argentina,male,arm_08421,arm_08421_00583158069,El Llano en Llamas es un clásico de Juan Rulfo,3.17,2,llamas,ʃ,eliʃanoenʃamasesunklasikoðexwanɾrolfo
+Argentina,male,arm_08421,arm_08421_00235262077,El jeroglífico tiene un pez amarillo,2.52,1,amarillo,ʃ,elxeɾoɡlifikotienumpesamaɾiʃo
+Argentina,male,arm_08784,arm_08784_00106098143,No sé si te vaya a ver al rato.,2.21,1,vaya,ʃ,nosesiteβaʃaaβeɾalrado
+Argentina,male,arm_08784,arm_08784_00779572210,Los cabecillas de la banda huyeron a caballo,3.07,1,cabecillas,ɕ,loskaβeθiɕasðelaβandauɕeɾonakaβaɕo
+Argentina,male,arm_08784,arm_08784_00779572210,Los cabecillas de la banda huyeron a caballo,3.07,2,huyeron,ɕ,loskaβeθiɕasðelaβandauɕeɾonakaβaɕo
+Argentina,male,arm_08784,arm_08784_00779572210,Los cabecillas de la banda huyeron a caballo,3.07,3,caballo,ɕ,loskaβeθiɕasðelaβandauɕeɾonakaβaɕo
+Argentina,male,arm_08784,arm_08784_01033094930,Me ayudas a sembrar oregano,1.76,1,ayudas,ʃ,meʃuðasasembradoɾeeɡano
+Argentina,male,arm_09334,arm_09334_01754930333,Las salas con pantallas 3D tienen un costo de noventa y cinco dólares,4.0,1,pantallas,ʒ,lasalakompantaʒatɾeðetjienenunkotoðenoβentaiθiŋkoðolaɾes
+Argentina,male,arm_09334,arm_09334_00969359629,"Ayer llovió mucho, y llegue tarde a mi reunión",2.46,1,ayer,s,asesoβiomutʃoiseketaɾðamiɾɾanion
+Argentina,male,arm_09334,arm_09334_00969359629,"Ayer llovió mucho, y llegue tarde a mi reunión",2.46,2,llovió,s,asesoβiomutʃoiseketaɾðamiɾɾanion
+Argentina,male,arm_09334,arm_09334_00969359629,"Ayer llovió mucho, y llegue tarde a mi reunión",2.46,3,llegue,s,asesoβiomutʃoiseketaɾðamiɾɾanion
+Argentina,male,arm_09334,arm_09334_00647161500,El caballo está amarrado,1.44,1,caballo,ʒ,elkavaʒetamarraɡo
+Argentina,male,arm_09697,arm_09697_00529303930,"Mañana va a llover todo el día, no olvides tu impermeable",3.23,1,llover,ʃ,maɲenebaʃavertolinolvʲihtimpermiavɭʲi
+Argentina,male,arm_09697,arm_09697_01327668411,"Para la caída del cabello, tengo un nuevo champú",2.72,1,cabello,ʃ,paralakaiaðilkaviʃotiŋɡounuɵotʃampu
+Argentina,male,arm_09697,arm_09697_01107195347,Se me rompió la silla de la sala y no sé cómo arreglarla,3.1,1,silla,ɕ,semerompjilasiɕaelasaʎainosikomoreɣlarla
+Colombia,female,cof_01523,cof_01523_00901336745,Ahora existen carriles para bicicletas en todas las calles del centro de la ciudad.,5.6,1,calles,ʎ,aβeɾeksistenkaɾɾilespaɾaβiθikletasentoððaskaʎosðelsentɾoelasjuðað
+Colombia,female,cof_01523,cof_01523_01650428310,"Ayer llovió mucho, y llegue tarde a la reunión",4.94,1,ayer,ʎ,aʎeɾdʒoβjomutʃoiʑaɣetaɾdelaɾɾeɲo
+Colombia,female,cof_01523,cof_01523_01650428310,"Ayer llovió mucho, y llegue tarde a la reunión",4.94,2,llovió,ʒ,aʎeɾdʒoβjomutʃoiʑaɣetaɾdelaɾɾeɲo
+Colombia,female,cof_01523,cof_01523_01650428310,"Ayer llovió mucho, y llegue tarde a la reunión",4.94,3,llegue,ʑ,aʎeɾdʒoβjomutʃoiʑaɣetaɾdelaɾɾeɲo
+Colombia,female,cof_01523,cof_01523_01471013356,No supo descifrar las huellas,1.98,1,huellas,ʎ,nosupoðesifɾaɾlasweʎas
+Colombia,female,cof_03349,cof_03349_01801857042,Si llueve hoy no sabré qué hacer.,5.3,1,llueve,ɟ,siɟevonnosavɾekaser
+Colombia,female,cof_03349,cof_03349_01831914918,La mayoría de los cuadros de Diego Rivera son óleos sobre tela.,6.4,1,mayoría,ʎ,lamaʎoɾjaloskaðɾozeðjeɣoɾɾiβeɾasonoʎosoβɾetela
+Colombia,female,cof_03349,cof_03349_00451216432,La granizada destruyó toda la plantación de lechuga,4.89,1,destruyó,ʒ,laɣranisaðestɾudʒotoalaplantasjondeletʃuɣa
+Colombia,female,cof_06136,cof_06136_01663948879,¿Tienes ya el transporte que te lleve del aeropuerto al hotel?,2.75,1,ya,,tjenizaltranspoːɾteketadʒevʲidelaɾupweɾtolutel
+Colombia,female,cof_06136,cof_06136_01663948879,¿Tienes ya el transporte que te lleve del aeropuerto al hotel?,2.75,2,lleve,ʒ,tjenizaltranspoːɾteketadʒevʲidelaɾupweɾtolutel
+Colombia,female,cof_06136,cof_06136_01977419390,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,1,ayer,ʑ,aʑeɾʑoβjomutʃizeɣɐtaɾðəmiɾunon
+Colombia,female,cof_06136,cof_06136_01977419390,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,2,llovió,ʑ,aʑeɾʑoβjomutʃizeɣɐtaɾðəmiɾunon
+Colombia,female,cof_06136,cof_06136_01977419390,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,3,llegue,z,aʑeɾʑoβjomutʃizeɣɐtaɾðəmiɾunon
+Colombia,female,cof_06136,cof_06136_01182729978,El restaurante Sevilla solicita reservar mesa con por lo menos cuatro horas de anticipación,5.86,1,sevilla,ʑ,elɾestauɾanteseβiʑasoliθitaɾeseɾβaɾmesakompoɾlomenoskwatɾooɾazjantiθipaθjon
+Colombia,female,cof_08421,cof_08421_01532264395,La granizada destruyó toda la plantación de lechuga,5.47,1,destruyó,ʒ,lakɾanisaðestɾudʒotoelaplantasjondeletʃu
+Colombia,female,cof_08421,cof_08421_01900814971,La película me llegó al corazón,4.54,1,llegó,ʒ,lapelikulamedʒekwalkoɾason
+Colombia,female,cof_08421,cof_08421_01121297066,"Ayer llovió mucho, y llegue tarde a mi reunión",2.4,1,ayer,ʒ,adʒerdʒoːjumuːtʃɵɟeɡetardemirreunion
+Colombia,female,cof_08421,cof_08421_01121297066,"Ayer llovió mucho, y llegue tarde a mi reunión",2.4,2,llovió,ʒ,adʒerdʒoːjumuːtʃɵɟeɡetardemirreunion
+Colombia,female,cof_08421,cof_08421_01121297066,"Ayer llovió mucho, y llegue tarde a mi reunión",2.4,3,llegue,ɟ,adʒerdʒoːjumuːtʃɵɟeɡetardemirreunion
+Colombia,female,cof_09334,cof_09334_01200939259,Los zapatos se estropearon con la lluvia torrencial de ayer,4.12,1,lluvia,ʒ,losapatosestɾopeaɾokonladʒujatoɾensialʎaʎeɾ
+Colombia,female,cof_09334,cof_09334_01200939259,Los zapatos se estropearon con la lluvia torrencial de ayer,4.12,2,ayer,ʎ,losapatosestɾopeaɾokonladʒujatoɾensialʎaʎeɾ
+Colombia,female,cof_09334,cof_09334_01391008707,Ya llego el internet.,2.12,1,ya,ʒ,dʒadʒeɡɔlintermed
+Colombia,female,cof_09334,cof_09334_01391008707,Ya llego el internet.,2.12,2,llego,ʒ,dʒadʒeɡɔlintermed
+Colombia,female,cof_09334,cof_09334_00686022438,La ciudad es bellísima y tan alegre,2.75,1,bellísima,ʒ,lasjaðesβedʒisimaitanaleɣɾi
+Colombia,male,com_02436,com_02436_00765293347,Los zapatos se estropearon con la lluvia torrencial de ayer,2.75,1,lluvia,ʒ,losapatusestɾupjanuŋkonladʒujatoɾɾenzialʎiadʒer
+Colombia,male,com_02436,com_02436_00765293347,Los zapatos se estropearon con la lluvia torrencial de ayer,2.75,2,ayer,ʒ,losapatusestɾupjanuŋkonladʒujatoɾɾenzialʎiadʒer
+Colombia,male,com_02436,com_02436_01305504009,No importa el precio solo me importa que sea un lugar fácil de llegar.,3.42,1,llegar,ʒ,nomiŋpoɾtalpɾeθusolomipoɾtakesanluɡaɾfasiledʒeɡaɾ
+Colombia,male,com_02436,com_02436_00093212476,No supo descifrar las huellas,2.41,1,huellas,ʒ,nosuposifɾalazwedʒɐs
+Colombia,male,com_03349,com_03349_01605919503,No me acuerdo como se llamaba la exposición que vi en el museo.,4.28,1,llamaba,ʎ,nomjakweɾdokomoseʎamaɾaksposiθjonkeβjenelmuseo
+Colombia,male,com_03349,com_03349_00061350810,"Comprala y que llegue a mi domicilio, que yo le quiero dar el regalo.",5.05,1,llegue,ʎ,kompɾalaikeʎeɣamiomisiʎjokeʎolekiɾoaɾelɾɾeɣalo
+Colombia,male,com_03349,com_03349_00061350810,"Comprala y que llegue a mi domicilio, que yo le quiero dar el regalo.",5.05,2,yo,ʎ,kompɾalaikeʎeɣamiomisiʎjokeʎolekiɾoaɾelɾɾeɣalo
+Colombia,male,com_03349,com_03349_00709663775,"Ayer estuve en en museo de Arte Moderno, y vi una exposición buenísima.",4.62,1,ayer,ʎ,aʎaɾesuenelmuseoðeaɾtemoaɾnoiβiunakspoθiθjombweniθima
+Colombia,male,com_07049,com_07049_00049654901,Una playa poco turista suena genial pero no se si es demasiado difícil llegar.,3.58,1,playa,j,unaplajapokutuɾiːstasunahenielperunosesisðemasjaðifisilɟeɡar
+Colombia,male,com_07049,com_07049_00049654901,Una playa poco turista suena genial pero no se si es demasiado difícil llegar.,3.58,2,llegar,ɟ,unaplajapokutuɾiːstasunahenielperunosesisðemasjaðifisilɟeɡar
+Colombia,male,com_07049,com_07049_00283551065,"Ayer llovió mucho, y llegue tarde a mi reunión",4.79,1,ayer,ʒ,adʒeɾdʒovjomutʃidʒeɣetaɾðemiɾɾeunon
+Colombia,male,com_07049,com_07049_00283551065,"Ayer llovió mucho, y llegue tarde a mi reunión",4.79,2,llovió,ʒ,adʒeɾdʒovjomutʃidʒeɣetaɾðemiɾɾeunon
+Colombia,male,com_07049,com_07049_00283551065,"Ayer llovió mucho, y llegue tarde a mi reunión",4.79,3,llegue,ʒ,adʒeɾdʒovjomutʃidʒeɣetaɾðemiɾɾeunon
+Colombia,male,com_07049,com_07049_01320143554,Quiero ver una película pero que sea en una pantalla grande.,4.29,1,pantalla,ʎ,kiɾoeɾunapelikulapɾukesɛenunapantaʎaɡrandi
+Colombia,male,com_07508,com_07508_01222360378,La ciudad es bellísima y tan alegre,1.95,1,bellísima,ʒ,lɐsjaðesbedʒisimɐitanɐleɡɾi
+Colombia,male,com_07508,com_07508_01582270635,"Es un día muy soleado, se esperan lluvias por las tardes",2.66,1,lluvias,ʒ,esundjamusoljaðosespeɾandʒujasporlastalβis
+Colombia,male,com_07508,com_07508_01863644025,Los zapatos se dañaron con la lluvia torrencial de ayer,2.88,1,lluvia,ʒ,losapatuseðaɲaɾoŋkonladʒuɣatuɾɾensjalʎjaʑiɾ
+Colombia,male,com_07508,com_07508_01863644025,Los zapatos se dañaron con la lluvia torrencial de ayer,2.88,2,ayer,ʑ,losapatuseðaɲaɾoŋkonladʒuɣatuɾɾensjalʎjaʑiɾ
+Colombia,male,com_08421,com_08421_00384142667,El meditar te puede ayudar a ser un poco más paciente.,2.59,1,ayudar,ʒ,elmeðitaɾtepoadʒuðaɾaseumpokomaspasjenti
+Colombia,male,com_08421,com_08421_00888393367,Yo creo que necesitamos perfeccionar nuestras cosas antes de llegar a Marte.,6.69,1,yo,ʒ,dʒokɾokenisesiːtamosperfeksjonarnuestraskoosasantesðedʒeɡanamarti
+Colombia,male,com_08421,com_08421_00888393367,Yo creo que necesitamos perfeccionar nuestras cosas antes de llegar a Marte.,6.69,2,llegar,ʒ,dʒokɾokenisesiːtamosperfeksjonarnuestraskoosasantesðedʒeɡanamarti
+Colombia,male,com_08421,com_08421_00673634789,Lo interesante de su educación es que ella no quería ser historiadora quería ser cocinera,3.97,1,ella,ʎ,luinteɾesanteesweðukasjoneskeʎanokɾaseɾistoɾjaðoɾakeɾiaserkosineɾa
+Colombia,male,com_08784,com_08784_00362876631,El caballo está amarrado,6.06,1,caballo,ʒ,elkavɑdʒustamarra
+Colombia,male,com_08784,com_08784_01160610572,Para hacer esa receta necesitas una cebolla y dos dientes de ajo,7.36,1,cebolla,ʒ,paɾaseɾisaɾsitanisesitasunaseeβodʒedolðentesðea
+Colombia,male,com_08784,com_08784_00145700010,¿En qué calle está la casa?,5.28,1,calle,ʒ,eɪŋkikadʒistalɐkazɐ
+Perú,female,pef_00610,pef_00610_01062940045,Puma ha sacado una versión especial de zapatillas a los cuales no les entra el agua,5.95,1,zapatillas,,pumaasakaðounaβeɾθjonespeθjalðesapatiasaloskwalesnolesentɾelawa
+Perú,female,pef_00610,pef_00610_00393434719,"Ya ví las fotos que subiste ayer a la red, te ves muy bien, te queda muy bien el color rojo",5.09,1,ya,,avilasfotoskesuβistaʎaɾalareteβehmubʲentekeðamuvʲjeŋelkoʎoɾroxo
+Perú,female,pef_00610,pef_00610_00393434719,"Ya ví las fotos que subiste ayer a la red, te ves muy bien, te queda muy bien el color rojo",5.09,2,ayer,ʎ,avilasfotoskesuβistaʎaɾalareteβehmubʲentekeðamuvʲjeŋelkoʎoɾroxo
+Perú,female,pef_00610,pef_00610_01989027281,Tengo pensado el irme a acampar mañana a las lagunas de Zempoala pero creo que va a llover,7.78,1,llover,j,tenɡopensaðoeliɾmeaakampaɾmaɲonaalaslaɣunasdesempoalapeɾokɾeokeβaajoβeɾ
+Perú,female,pef_01208,pef_01208_01482485555,¿El vuelo llega a la terminal uno o a la terminal cuatro?,5.31,1,llega,ʒ,elbwelodʒeɣaalateɾminalunowalateɾminalkwatɾo
+Perú,female,pef_01208,pef_01208_00741707477,La película me llegó al corazón,3.71,1,llegó,ʎ,lapelikulameʎeɣoalkoɾason
+Perú,female,pef_01208,pef_01208_01305691741,Sostén la pata de la silla con tu mano derecha y toma el bote de pegamento con tu mano izquierda,7.45,1,silla,,sostenlapataðelaθiakontumanoðeɾeltʃaitomelβoteepeɣamentokontumaniskjeɾa
+Perú,female,pef_03034,pef_03034_00964525161,El Llano en Llamas es un clásico de Juan Rulfo,5.19,1,llano,ʒ,eldʒanoeendʒamasesunkelasikoðexwanɾuelfo
+Perú,female,pef_03034,pef_03034_00964525161,El Llano en Llamas es un clásico de Juan Rulfo,5.19,2,llamas,ʒ,eldʒanoeendʒamasesunkelasikoðexwanɾuelfo
+Perú,female,pef_03034,pef_03034_00383825314,Los corazones de pollo son una delicia,4.98,1,pollo,j,loskoɾasonesðepojosoŋunaðeliθja
+Perú,female,pef_03034,pef_03034_00122550379,La película me llegó al corazón,3.88,1,llegó,ʎ,lapelikulameʎeɣwalkoɾasoŋ
+Perú,female,pef_04310,pef_04310_01595665177,Tiene una película muy famosa que se llama Viaje al Centro de la Tierra,3.55,1,llama,j,tjenunapelikulamuifamosakesejamabjexalsentroɪelatjaɾra
+Perú,female,pef_04310,pef_04310_01689868327,La granizada destruyó toda la plantación de lechuga,2.85,1,destruyó,j,laɣɾanistaðoðestɾuɣjotoalaplantaθjondeletʃuɣa
+Perú,female,pef_04310,pef_04310_00520343439,Siempre he sido muy fan del color amarillo,3.45,1,amarillo,j,θjempɾeθiðomuifandelkoloɾamaɾijo
+Perú,female,pef_07049,pef_07049_00575743639,Los corazones de pollo son una delicia,2.46,1,pollo,j,loxkoɾasonesepojosoŋunaðeliθja
+Perú,female,pef_07049,pef_07049_00263369851,La ciudad es bellísima y tan alegre,2.24,1,bellísima,ɟ,lasjudaesbeɟisimaitaŋaleɣɾe
+Perú,female,pef_07049,pef_07049_01940294703,Para esas edades tengo un programa muy recomendado que se llama El Increíble Mundo de la Magia.,5.89,1,llama,j,paɾasaseðaʎesteheŋupɾoɾamamoɾokomendaðokesejamaeliŋɡɾeiβlemundoɪelamaxja
+Perú,female,pef_08784,pef_08784_01158713026,La granizada destruyó toda la plantación de lechuga,6.6,1,destruyó,j,laɣɾanisaðaðestɾujotoðalaplantaθjondeletʃua
+Perú,female,pef_08784,pef_08784_01861433776,Los cabecillas de la banda huyeron a caballo,5.12,1,cabecillas,j,loxkaβesijahelaβandaujeɾoŋakaβajo
+Perú,female,pef_08784,pef_08784_01861433776,Los cabecillas de la banda huyeron a caballo,5.12,2,huyeron,j,loxkaβesijahelaβandaujeɾoŋakaβajo
+Perú,female,pef_08784,pef_08784_01861433776,Los cabecillas de la banda huyeron a caballo,5.12,3,caballo,j,loxkaβesijahelaβandaujeɾoŋakaβajo
+Perú,female,pef_08784,pef_08784_00157984070,La película me llegó al corazón,5.0,1,llegó,j,lapelikulamejeɣwalkoɾason
+Perú,female,pef_09334,pef_09334_01785897852,Los cabecillas de la banda huyeron a caballo,3.88,1,cabecillas,,loskaβesiaselaβandaudʒeɾuŋakaβajo
+Perú,female,pef_09334,pef_09334_01785897852,Los cabecillas de la banda huyeron a caballo,3.88,2,huyeron,ʒ,loskaβesiaselaβandaudʒeɾuŋakaβajo
+Perú,female,pef_09334,pef_09334_01785897852,Los cabecillas de la banda huyeron a caballo,3.88,3,caballo,j,loskaβesiaselaβandaudʒeɾuŋakaβajo
+Perú,female,pef_09334,pef_09334_00046383166,¿Me ayudas a buscar una tienda donde pueda comprarle un regalo a mi abuela?,6.61,1,ayudas,ʎ,meʎuðasauskaɾunatjendadondepweðakompɾaleunɾeɣalamjaβwela
+Perú,female,pef_09334,pef_09334_01877873898,Los zapatos se estropearon con la lluvia torrencial de ayer,4.6,1,lluvia,ʒ,losapatossestɾopjaɾonkonladʒuβjatoɾɾensjalðadʒeɾ
+Perú,female,pef_09334,pef_09334_01877873898,Los zapatos se estropearon con la lluvia torrencial de ayer,4.6,2,ayer,ʒ,losapatossestɾopjaɾonkonladʒuβjatoɾɾensjalðadʒeɾ
+Perú,male,pem_00295,pem_00295_01428573508,Te recomiendo que uses pantalones mientras tengas esa herida en la rodilla,6.54,1,rodilla,j,teɾɾekomjendokeusespantalonesmendɾasteŋɡaseseɾiðaenlɾoðija
+Perú,male,pem_00295,pem_00295_00000148986,Señor Fernando ¿en que le puedo ayudar?,4.17,1,ayudar,d,seɲoɾfeɾnandoenkelepweðaduðaɾ
+Perú,male,pem_00295,pem_00295_01494851148,No supo descifrar las huellas,3.74,1,huellas,,nosupoðesifɾaɾlasɣweas
+Perú,male,pem_01208,pem_01208_01693896853,No supo descifrar las huellas,4.07,1,huellas,,nosupoðesifɾallasweas
+Perú,male,pem_01208,pem_01208_00368583443,Este entrenador tuvo muchos problemas hasta llegar a ser uno de los mejores,4.03,1,llegar,j,estendɾenaðoɾtuβomutʃopɾolemasastajeɣaɾaseɾunoelosmexoɾes
+Perú,male,pem_01208,pem_01208_02000411702,La ciudad es bellísima y tan alegre,4.93,1,bellísima,ʎ,lasuðaɣapeʎisimaitaŋalleɣɾe
+Perú,male,pem_02121,pem_02121_00511802631,¿Queremos saber cómo va el ballet acuático en las olimpiadas?,4.89,1,ballet,l,keɾemusaβeɾkomovaelaletakwatikoenlasolimpjaðas
+Perú,male,pem_02121,pem_02121_01181379341,¿Me puedes por favor enviar algún link de la película por si yo me animo a verla?,6.21,1,yo,j,mepweðespoɾfaβoɾembjaɾalɣunliŋkðelapelikulapoɾsijomjanimwaβeɾla
+Perú,male,pem_02121,pem_02121_01372385600,"Necesito que me ayudes a buscar el nombre de este director, el que dirigió las de Batman",7.66,1,ayudes,j,neθeθitokemjajuðesaβuskaɾellombɾeðeeθeðiɾektoɾelkeðiðixjolasðeβatmaŋ
+Perú,male,pem_02436,pem_02436_01932595266,Es muy importante cuidar de tu piel cuando uno va a la playa.,4.21,1,playa,j,esmoimpoɾtantekuiðaɾatupjaɾkwandounoβalaplaja
+Perú,male,pem_02436,pem_02436_01324520772,Frida Kahlo estaba casada con el artista Mexicano llamado Diego Rivera.,5.09,1,llamado,ʒ,fiakalostaβakasakoneɾaβtistamhikanodʒamaðoðeɣoriβeɾa
+Perú,male,pem_02436,pem_02436_01989574664,"Oye, me ayudas a buscar una compañía de mudanzas que necesito contratar una.",5.31,1,oye,j,ɑjemeosauskaɾonakompaɲiaðemujansaskeneesitokontɾataɾuna
+Perú,male,pem_02436,pem_02436_01989574664,"Oye, me ayudas a buscar una compañía de mudanzas que necesito contratar una.",5.31,2,ayudas,,ɑjemeosauskaɾonakompaɲiaðemujansaskeneesitokontɾataɾuna
+Perú,male,pem_03034,pem_03034_01733337557,El Llano en Llamas es un clásico de Juan Rulfo,2.5,1,llano,ʒ,eldʒanondʒamastesuŋklasikoxwaŋnɾuɾifo
+Perú,male,pem_03034,pem_03034_01733337557,El Llano en Llamas es un clásico de Juan Rulfo,2.5,2,llamas,ʒ,eldʒanondʒamastesuŋklasikoxwaŋnɾuɾifo
+Perú,male,pem_03034,pem_03034_01296079601,Los zapatos se estropearon con la lluvia torrencial de ayer,2.85,1,lluvia,ʎ,losapatoseestɾopjaɾonkolaʎuβetoɾenθjallajeɾ
+Perú,male,pem_03034,pem_03034_01296079601,Los zapatos se estropearon con la lluvia torrencial de ayer,2.85,2,ayer,j,losapatoseestɾopjaɾonkolaʎuβetoɾenθjallajeɾ
+Perú,male,pem_03034,pem_03034_00083528208,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,1,ayer,d,adʲerdʲobjomutʃoijeɡetardamʲirrune
+Perú,male,pem_03034,pem_03034_00083528208,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,2,llovió,d,adʲerdʲobjomutʃoijeɡetardamʲirrune
+Perú,male,pem_03034,pem_03034_00083528208,"Ayer llovió mucho, y llegue tarde a mi reunión",2.34,3,llegue,j,adʲerdʲobjomutʃoijeɡetardamʲirrune
+Perú,male,pem_03349,pem_03349_01200756314,La ciudad es bellísima y tan alegre,1.98,1,bellísima,ʒ,lasuðatesβedʒisimaitanaleɡre
+Perú,male,pem_03349,pem_03349_01574003023,¿Me ayudas a buscar una tienda donde pueda comprarle un regalo a mi mamá?,7.07,1,ayudas,j,majuðasaβuskaɾunatjentaðoðempweðakompɾaɾliunɾɾeɣaloamiβama
+Perú,male,pem_03349,pem_03349_00513604280,La granizada destruyó toda la plantación de lechuga,2.72,1,destruyó,j,laɣɾanisaðaðestɾujotoelaplantaθjondeletʃuɣa
+Perú,male,pem_07508,pem_07508_00290026319,Los zapatos se estropearon con la lluvia torrencial de ayer,5.73,1,lluvia,j,losapatoseestɾopjaɾonkunlajoβjatoɾɾenθjaljajeɾ
+Perú,male,pem_07508,pem_07508_00290026319,Los zapatos se estropearon con la lluvia torrencial de ayer,5.73,2,ayer,j,losapatoseestɾopjaɾonkunlajoβjatoɾɾenθjaljajeɾ
+Perú,male,pem_07508,pem_07508_01555962474,"Necesito que me ayudes a buscar centros de reciclaje, tengo mucho cartón",7.39,1,ayudes,j,nesesitokemjajuðesaβuskaɾsentɾoseɾesiklaxiteŋɡomutʃokaɾtoŋ
+Perú,male,pem_07508,pem_07508_00643548045,"Ayer llovió mucho, y llegue tarde a mi reunión",2.24,1,ayer,,aeɾjoβjomutʃoidʒeɣetaɾðamiɾeunu
+Perú,male,pem_07508,pem_07508_00643548045,"Ayer llovió mucho, y llegue tarde a mi reunión",2.24,2,llovió,j,aeɾjoβjomutʃoidʒeɣetaɾðamiɾeunu
+Perú,male,pem_07508,pem_07508_00643548045,"Ayer llovió mucho, y llegue tarde a mi reunión",2.24,3,llegue,ʒ,aeɾjoβjomutʃoidʒeɣetaɾðamiɾeunu
+Perú,male,pem_08421,pem_08421_01080262274,Lo interesante de su educación es que ella no quería ser profesora quería ser cineasta,4.13,1,ella,j,loɪinteɾesanteesweðukasjoŋeskejanukeɾjaseɾpɾofesoɾakeɾiaseɾsineasta
+Perú,male,pem_08421,pem_08421_01683925931,Lo interesante de su educación es que ella no quería ser actriz quería ser psicóloga,4.0,1,ella,j,lointeɾesantaesoðukasjoneskejanokeɾiaseɾaktɾiskeɾiaseɾsikoloβa
+Perú,male,pem_08421,pem_08421_01487739670,Los corazones de pollo son una delicia,5.42,1,pollo,ʎ,loskoɾasonesðepoʎosounaðeliθja
+Perú,male,pem_09697,pem_09697_00845184276,Necesito unas zapatillas de deporte especiales para caminar,3.84,1,zapatillas,,nesesitunasapatiaeðepoɾteespeθjalespaɾakaminaɾ
+Perú,male,pem_09697,pem_09697_00706672468,Tiene una película muy famosa que se llama Viaje al Centro de la Tierra,4.38,1,llama,,tieɲeunapelikulamufamosakeseamabiaxealsendɾoðelatjerra
+Perú,male,pem_09697,pem_09697_00083990290,¿En qué calle está la casa?,1.54,1,calle,j,iŋkikajistalakasa
