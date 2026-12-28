@@ -32,7 +32,7 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 DATOS = Path(os.environ.get("VOCES_DATOS", Path(__file__).parent / "datos"))
 MODELOS = Path(os.environ.get("VOCES_MODELOS", DATOS / "modelos"))
