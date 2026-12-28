@@ -32,19 +32,19 @@
       #040f23;
     background-attachment: fixed;
   }
-  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  main { max-width: 1480px; margin: 0 auto; padding: 24px 32px 56px; }
   h1, h2, h3 { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; margin: 0; }
-  h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); max-width: 18ch; }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
   h2 { font-size: 1.6rem; margin-bottom: 6px; }
   h3 { font-size: 1.35rem; }
   p { margin: 0; }
   a { color: #7adaf8; }
-  .marca { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; font-size: .95rem; }
+  .marca { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: .95rem; }
   .marca a:first-child { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .marca svg:first-child { height: 34px; width: auto; }
   .marca svg + svg { height: 18px; width: auto; }
   .marca .idioma { margin-left: auto; color: #BBC5D1; }
-  .bajada { color: #BBC5D1; font-size: 1.12rem; max-width: 62ch; margin: 16px 0 32px; }
+  .bajada { color: #BBC5D1; font-size: 1.12rem; margin: 10px 0 0; }
   .vidrio {
     background: rgb(5 30 69 / .30);
     backdrop-filter: blur(36px) saturate(120%);
@@ -55,13 +55,15 @@
     padding: 24px;
   }
   section { margin-top: 20px; }
-  .nota { color: #BBC5D1; max-width: 70ch; margin-bottom: 14px; }
-  .voces { margin-top: 16px; padding: 6px 24px; }
-  .voz { display: grid; grid-template-columns: 7rem minmax(230px, 300px) 1fr; gap: 10px 28px; padding: 22px 0; border-top: 1px solid rgb(235 245 255 / .12); }
-  .voz:first-child { border-top: 0; }
-  .voz h3 { line-height: 40px; transition: color .3s; }
+  .nota { color: #BBC5D1; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .voces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 14px; }
+  .voz { display: grid; gap: 10px; align-content: start; padding: 18px; transition: border-color .3s; }
+  .voz h3 { font-size: 1.6rem; transition: color .3s; }
+  .voz audio::-webkit-media-controls-mute-button, .voz audio::-webkit-media-controls-volume-control-container { display: none; }  /* deja lugar para la barra de avance */
+  .voz audio { display: block; width: 100%; height: 40px; }
+  .voz.sonando { border-color: #62D286; }
   .voz.sonando h3 { color: #62D286; }
-  .voz > div { display: grid; gap: 8px; align-content: start; }
   .voz audio { display: block; width: 100%; height: 40px; }
   .oido { color: #8D9AA8; font-size: .95rem; overflow-wrap: anywhere; line-height: 1.5; }
   .oido b { color: #62D286; font-weight: 600; }
@@ -70,25 +72,27 @@
   @keyframes late { 50% { color: #F0EEE9; } }
   .cuenta { color: #8D9AA8; font-size: .92rem; }
   .frase { font: 500 1.5rem/1.3 Newsreader, Georgia, serif; margin: 18px 0 8px; }
-  .par { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(235 245 255 / .12); }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin-top: 10px; }
+  .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
+  .pares { margin: 14px 0 20px; padding: 18px 0; border: solid rgb(235 245 255 / .12); border-width: 1px 0; }
+  .control { align-items: start; margin-top: 28px; }
+  .probar { grid-template-columns: minmax(0, 1fr) auto; margin-top: 12px; }
+  .control > div { display: grid; gap: 12px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 10px; }
   .toma { display: grid; gap: 8px; align-content: start; }
   .toma h4 { margin: 0; font-size: .95rem; font-weight: 500; color: #BBC5D1; transition: color .3s; }
   .toma.sonando h4 { color: #62D286; }
-  .grafico { display: block; width: 100%; max-width: 860px; height: auto; margin: 16px 0; }
-  .toma audio { display: block; width: 100%; max-width: 420px; height: 40px; }
-  ol { margin: 12px 0 0; padding-left: 1.2em; max-width: 80ch; color: #BBC5D1; }
-  li { margin: 8px 0; }
+  .grafico { display: block; width: 100%; height: auto; }
+  .toma audio { display: block; width: 100%; height: 40px; }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 40px; margin: 12px 0 0; padding-left: 1.2em; color: #BBC5D1; }
   li::marker { color: #0da4cf; }
-  li strong { color: #F0EEE9; font-weight: 500; }
-  pre { margin: 12px 0 0; padding: 16px 18px; overflow-x: auto; border-radius: 10px; background: rgb(1 6 16 / .55); border: 1px solid rgb(235 245 255 / .10); font: 400 .92rem/1.7 Consolas, 'Cascadia Mono', Menlo, monospace; }
+  li strong { display: block; color: #F0EEE9; font-weight: 500; }
+  pre { margin: 0; padding: 16px 18px; overflow-x: auto; border-radius: 10px; background: rgb(1 6 16 / .55); border: 1px solid rgb(235 245 255 / .10); font: 400 .92rem/1.7 Consolas, 'Cascadia Mono', Menlo, monospace; }
   pre span { color: #8D9AA8; }
   footer { margin-top: 36px; color: #8D9AA8; font-size: .95rem; }
   footer div { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
-  footer p { max-width: 90ch; }
-  @media (max-width: 900px) { .voz { grid-template-columns: 1fr; gap: 10px; } .voz h3 { line-height: 1.15; } .voz audio { max-width: 420px; } }
-  @media (max-width: 760px) { .dos { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { main { padding: 20px 16px 48px; } .frase { font-size: 1.3rem; } }
+  @media (max-width: 1180px) { .voces { grid-template-columns: repeat(6, 1fr); } .voz { grid-column: span 2; } .voz:nth-child(n+4) { grid-column: span 3; } .columnas { grid-template-columns: minmax(0, 1fr); } ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .voz, .voz:nth-child(n+4) { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { main { padding: 20px 16px 48px; } .marca { margin-bottom: 20px; } .dos, ol { grid-template-columns: 1fr; } .frase { font-size: 1.3rem; } }
   @media (prefers-reduced-motion: reduce) { .sonando .oido b, .sonando .oido i { animation: none; } }
 </style>
 </head>
@@ -101,73 +105,55 @@
   </header>
 
   <section aria-labelledby="escuchar">
-    <h2 id="escuchar">Escuchalas</h2>
-    <p class="nota">Cinco voces sintéticas, generadas en una PC común y sin placa de video. Debajo de cada frase va lo que oyó un reconocedor de sonidos, con el sonido rioplatense de «ya», «llegó» y «yerba» marcado en verde.</p>
-    <div class="voces vidrio">
-      <article class="voz">
+    <h2 id="escuchar" class="oculto">Escuchalas</h2>
+    <div class="voces">
+      <article class="voz vidrio">
         <h3>Victoria</h3>
-        <div>
-          <audio controls preload="metadata" src="muestras/victoria.mp3" aria-label="Victoria"></audio>
-          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
-        </div>
-        <div>
-          <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
-          <p class="oido">mintɾahohpɾeβaɾaβaselmateelaxente<b>ʃ</b>aβjapejoelpakiŋlistpoɾsweɾteetaβesnaðjesjolβiðoðela<b>ʃ</b>eɾβa</p>
-        </div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="metadata" src="muestras/victoria.mp3" aria-label="Victoria"></audio>
+        <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
+        <p class="oido">mintɾahohpɾeβaɾaβaselmateelaxente<b>ʃ</b>aβjapejoelpakiŋlistpoɾsweɾteetaβesnaðjesjolβiðoðela<b>ʃ</b>eɾβa</p>
+        <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
       </article>
-      <article class="voz">
+      <article class="voz vidrio">
         <h3>Julieta</h3>
-        <div>
-          <audio controls preload="metadata" src="muestras/julieta.mp3" aria-label="Julieta"></audio>
-          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
-        </div>
-        <div>
-          <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
-          <p class="oido">mindɾavohpɾipaɾaβaselmateelaxente<b>ʃ</b>aβijapeðiðoelpakinlistpoɾsueɾteestaβesnaðjesolβiðoela<b>ʃ</b>eɾβa</p>
-        </div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="metadata" src="muestras/julieta.mp3" aria-label="Julieta"></audio>
+        <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
+        <p class="oido">mindɾavohpɾipaɾaβaselmateelaxente<b>ʃ</b>aβijapeðiðoelpakinlistpoɾsueɾteestaβesnaðjesolβiðoela<b>ʃ</b>eɾβa</p>
+        <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
       </article>
-      <article class="voz">
+      <article class="voz vidrio">
         <h3>Clara</h3>
-        <div>
-          <audio controls preload="metadata" src="muestras/clara.mp3" aria-label="Clara"></audio>
-          <p class="cuenta">Sonó rioplatense en 1 de 3 palabras con «ll» o «y». Las otras dos son dudosas.</p>
-        </div>
-        <div>
-          <p lang="es">«¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?»</p>
-          <p class="oido">daledʒaʒeɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
-        </div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="metadata" src="muestras/clara.mp3" aria-label="Clara"></audio>
+        <p lang="es">«¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?»</p>
+        <p class="oido">daledʒaʒeɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
+        <p class="cuenta">Sonó rioplatense en 1 de 3 palabras con «ll» o «y». Las otras dos son dudosas.</p>
       </article>
-      <article class="voz">
+      <article class="voz vidrio">
         <h3>Nicolás</h3>
-        <div>
-          <audio controls preload="metadata" src="muestras/nicolas.mp3" aria-label="Nicolás"></audio>
-          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
-        </div>
-        <div>
-          <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
-          <p class="oido">mindrahopripaɾaaselmateelaxende<b>ʃ</b>aβjabeielpakinlistporsorteetaennaðjesolβiðoela<b>ʃ</b>erβa</p>
-        </div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="metadata" src="muestras/nicolas.mp3" aria-label="Nicolás"></audio>
+        <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
+        <p class="oido">mindrahopripaɾaaselmateelaxende<b>ʃ</b>aβjabeielpakinlistporsorteetaennaðjesolβiðoela<b>ʃ</b>erβa</p>
+        <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
       </article>
-      <article class="voz">
+      <article class="voz vidrio">
         <h3>Santiago</h3>
-        <div>
-          <audio controls preload="metadata" src="muestras/santiago.mp3" aria-label="Santiago"></audio>
-          <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
-        </div>
-        <div>
-          <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
-          <p class="oido">mindɾahvoxpɾipaɾaβaselmateelaxente<b>ɕ</b>aβiapeɾioelpakiŋlistpoɾsueɾteestaβenaðjesjolβiðoðela<b>ʃ</b>eɾβa</p>
-        </div>
+        <audio controls controlslist="nodownload noplaybackrate" preload="metadata" src="muestras/santiago.mp3" aria-label="Santiago"></audio>
+        <p lang="es">«Mientras vos preparabas el mate, el agente ya había pedido el packing list. Por suerte, esta vez nadie se olvidó de la yerba.»</p>
+        <p class="oido">mindɾahvoxpɾipaɾaβaselmateelaxente<b>ɕ</b>aβiapeɾioelpakiŋlistpoɾsueɾteestaβenaðjesjolβiðoðela<b>ʃ</b>eɾβa</p>
+        <p class="cuenta">Sonó rioplatense en 2 de 2 palabras con «ll» o «y».</p>
       </article>
     </div>
-    <p class="nota" style="margin-top:16px">Son voces sintéticas. Los nombres son inventados y nadie grabó estas frases.</p>
+    <p class="nota">Cinco voces sintéticas, generadas en una PC común y sin placa de video. Debajo de cada frase va lo que oyó un reconocedor de sonidos, con el sonido rioplatense de «ya», «llegó» y «yerba» marcado en verde. Los nombres son inventados y nadie grabó estas frases.</p>
   </section>
 
   <section class="vidrio" aria-labelledby="medir">
     <h2 id="medir">Cómo sabemos que el acento salió bien</h2>
-    <p class="nota">Un transcriptor escribe palabras y no dice cómo sonaron. Un reconocedor de sonidos sí. El programa ubica en el audio cada «ll» y cada «y» del texto y dice qué se oyó ahí, palabra por palabra.</p>
-    <p class="nota">Para probarlo, hicimos que el modelo dijera la misma frase con la misma voz de dos maneras. En una copia sólo el timbre de la grabación de referencia. En la otra copia también la forma de hablar.</p>
+    <div class="columnas">
+      <p class="nota">Un transcriptor escribe palabras y no dice cómo sonaron. Un reconocedor de sonidos sí. El programa ubica en el audio cada «ll» y cada «y» del texto y dice qué se oyó ahí, palabra por palabra.</p>
+      <p class="nota">Para probarlo, hicimos que el modelo dijera la misma frase con la misma voz de dos maneras. En una copia sólo el timbre de la grabación de referencia. En la otra copia también la forma de hablar.</p>
+    </div>
     <p class="frase" lang="es">«¿Vos querés que lleve la yerba?»</p>
+    <div class="columnas pares">
       <div class="par">
         <h3>Victoria</h3>
         <div class="dos">
@@ -202,32 +188,41 @@
         </div>
         </div>
       </div>
-    <p class="nota" style="margin-top:20px">El acento viaja en la forma de hablar y no en el color de la voz. Un transcriptor, que es otro modelo, escribió «hierba» en las tomas con sólo el timbre y «yerba» en las otras. Si en vez de mostrarle una grabación le describimos la voz, también suena «hierba».</p>
-    <h3 style="margin-top:28px">¿Y quién controla al control?</h3>
-    <p class="nota">Le pasamos grabaciones de 115 personas de Argentina, Colombia y Perú. El control que teníamos daba por rioplatenses casi la misma proporción de palabras colombianas que de argentinas. Cambiamos qué sonidos cuentan y lo confirmamos con otras 213 grabaciones, con la regla escrita antes de mirarlas.</p>
-    <img class="grafico" src="calibracion-es.svg" width="860" height="470" loading="lazy" alt="Palabras contadas como rioplatenses. Argentina: 70 % con el criterio anterior y 81 % con el nuevo. Colombia: 65 % y 0 %. Perú: 17 % y 0 %.">
-    <p class="nota">Todavía se le escapa cerca de un 20 % de las palabras argentinas: una que falla es un motivo para escuchar. El detalle está en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/decisiones.md">las decisiones del proyecto</a>.</p>
+    </div>
+    <p class="nota">El acento viaja en la forma de hablar y no en el color de la voz. Un transcriptor, que es otro modelo, escribió «hierba» en las tomas con sólo el timbre y «yerba» en las otras. Si en vez de mostrarle una grabación le describimos la voz, también suena «hierba».</p>
+    <div class="columnas control">
+      <div>
+        <h3>¿Y quién controla al control?</h3>
+        <p class="nota">Le pasamos grabaciones de 115 personas de Argentina, Colombia y Perú. El control que teníamos daba por rioplatenses casi la misma proporción de palabras colombianas que de argentinas. Cambiamos qué sonidos cuentan y lo confirmamos con otras 213 grabaciones, con la regla escrita antes de mirarlas.</p>
+        <p class="nota">Todavía se le escapa cerca de un 20 % de las palabras argentinas: una que falla es un motivo para escuchar. El detalle está en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/decisiones.md">las decisiones del proyecto</a>.</p>
+      </div>
+      <img class="grafico" src="calibracion-es.svg" width="860" height="470" loading="lazy" alt="Palabras contadas como rioplatenses. Argentina: 70 % con el criterio anterior y 81 % con el nuevo. Colombia: 65 % y 0 %. Perú: 17 % y 0 %.">
+    </div>
   </section>
 
   <section class="vidrio" aria-labelledby="armado">
     <h2 id="armado">Cómo lo armamos</h2>
     <ol>
-      <li><strong>Generar.</strong> El modelo escucha la grabación de referencia y dice el texto nuevo con esa voz y ese acento. Si no cierra la frase o corta la última palabra, el programa prueba otra toma solo.</li>
-      <li><strong>Medir el acento.</strong> Un reconocedor lista los sonidos de cada audio. El programa busca cada «ll» y cada «y» del texto y dice si ahí sonó rioplatense.</li>
-      <li><strong>Revisar el guion.</strong> Un transcriptor escribe lo que oye y el programa lo compara con lo que tenía que decir.</li>
-      <li><strong>Comparar la voz.</strong> A veces una frase sale sonando a otra persona. El programa compara cada toma con la grabación original, para elegir la que más se le parece.</li>
+      <li><strong>Generar</strong> El modelo escucha la grabación de referencia y dice el texto nuevo con esa voz y ese acento. Si no cierra la frase o corta la última palabra, el programa prueba otra toma solo.</li>
+      <li><strong>Medir el acento</strong> Un reconocedor lista los sonidos de cada audio. El programa busca cada «ll» y cada «y» del texto y dice si ahí sonó rioplatense.</li>
+      <li><strong>Revisar el guion</strong> Un transcriptor escribe lo que oye y el programa lo compara con lo que tenía que decir.</li>
+      <li><strong>Comparar la voz</strong> A veces una frase sale sonando a otra persona. El programa compara cada toma con la grabación original, para elegir la que más se le parece.</li>
     </ol>
     <p class="nota" style="margin-top:14px">Los números ayudan a descartar. La última palabra es de alguien que escuche.</p>
   </section>
 
   <section class="vidrio" aria-labelledby="probar">
     <h2 id="probar">Probalo en tu PC</h2>
-    <p class="nota">Hacen falta Python 3.12, unos 6 GB de memoria libre y 8 GB de disco. Funciona con hablantes de un corpus abierto o con tu propia voz, grabada con el celular. Tus textos no salen de tu máquina.</p>
+    <div class="columnas control probar">
+      <div>
+        <p class="nota">Hacen falta Python 3.12, unos 6 GB de memoria libre y 8 GB de disco. Funciona con hablantes de un corpus abierto o con tu propia voz, grabada con el celular. Tus textos no salen de tu máquina.</p>
+        <p class="nota">El código, la instalación y los problemas que encontramos están en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/README.es.md">GitHub</a>. Para manejarlo desde otro programa o desde un agente de IA, está la <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/reference.md">referencia</a>.</p>
+      </div>
 <pre>python voces.py bajar                        <span># los modelos, una sola vez</span>
 python voces.py hablantes                    <span># 44 voces argentinas de referencia</span>
 python voces.py generar ejemplos/lote.json   <span># los audios</span>
 python voces.py medir ejemplos/lote.json     <span># el acento, palabra por palabra</span></pre>
-    <p class="nota" style="margin-top:14px">El código, la instalación y los problemas que encontramos están en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/README.es.md">GitHub</a>. Para manejarlo desde otro programa o desde un agente de IA, está la <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/reference.md">referencia</a>.</p>
+    </div>
   </section>
 
   <footer>
