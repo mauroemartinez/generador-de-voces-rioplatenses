@@ -55,13 +55,19 @@ IDIOMAS = {
 CLAVES_TAREA = ("voz", "archivo", "texto", "semilla", "idioma", "solo_timbre")
 SEMILLA = 5  # la que se usa si la tarea no trae una
 FALTAN_MODELOS = "faltan los modelos: corré `python voces.py bajar`"
-RIOPLATENSES = "ʃʒɕʑ"  # cómo anota el reconocedor el sonido rioplatense de «ll» e «y»
+# Cómo anota el reconocedor la «ll» y la «y» rioplatenses. Sale de probarlo con personas de verdad: ver
+# experimentos/calibracion.py. La «s» vale solo en esos sitios, donde el texto no lleva ninguna.
+RIOPLATENSES = "ʃɕs"
+DUDOSOS = (
+    "ʒʑ"  # así anota la variante sonora rioplatense, pero también la «y» fuerte de Colombia: no alcanza para decidir
+)
+_SH = "ʃʒɕʑ"  # la familia de la «sh», para reconocer la «ch» y emparejar sonidos
 # A qué clase pertenece cada símbolo del reconocedor, para emparejar lo que se oyó con lo que dice el texto.
 _CLASES = {
     simbolo: clase
     for simbolos, clase in (
         ("aɐɑæʌ", "a"), ("eɛəɜɵœø", "e"), ("iɪɨy", "i"), ("oɔ", "o"), ("uʊɯw", "u"), ("bβvʋ", "b"), ("dðɖ", "d"),
-        ("gɡɣ", "g"), ("kqc", "k"), ("xhχħɦ", "x"), ("szθʂʐ", "s"), (RIOPLATENSES, "S"), ("jʝʎɟ", "J"),
+        ("gɡɣ", "g"), ("kqc", "k"), ("xhχħɦ", "x"), ("szθʂʐ", "s"), (_SH, "S"), ("jʝʎɟ", "J"),
         ("lɭɫ", "l"), ("nŋɲɳ", "n"), ("rɾɹɻʁɽ", "r"), ("m", "m"), ("p", "p"), ("f", "f"), ("t", "t"),
     )
     for simbolo in simbolos
@@ -690,8 +696,8 @@ def colapsar(ids: list[int], simbolo: dict[int, str]) -> list[str]:
 
 def contar_acento(fonemas: str) -> tuple[int, int]:
     """(sh, y). sh cuenta el sonido rioplatense de «ll» e «y» («sherba»); y, el de «hierba».
-    La «ch» no cuenta: es una t seguida de sh."""
-    return len(re.findall(f"(?<!t)[{RIOPLATENSES}]", fonemas)), len(re.findall("[ʝʎɟ]", fonemas))
+    La «ch» no cuenta: es una t seguida de sh. Las dudosas tampoco. Ni la «s», que sin el texto puede ser cualquiera."""
+    return len(re.findall("(?<!t)[ʃɕ]", fonemas)), len(re.findall("[ʝʎɟ]", fonemas))
 
 
 def sonidos_del_texto(texto: str) -> list[tuple[str, str | None]]:
@@ -735,7 +741,7 @@ def sonidos_oidos(fonemas: str) -> list[tuple[str, str]]:
     es una t seguida de sh. Las marcas de largo y de matiz no cuentan."""
     oidos, i = [], 0
     while i < len(fonemas):
-        if fonemas[i] == "t" and fonemas[i + 1 : i + 2] and fonemas[i + 1] in RIOPLATENSES:
+        if fonemas[i] == "t" and fonemas[i + 1 : i + 2] and fonemas[i + 1] in _SH:
             oidos.append(("C", fonemas[i : i + 2]))
             i += 1
         elif fonemas[i] in _CLASES:
@@ -760,7 +766,8 @@ def acento_por_palabra(texto: str, fonemas: str) -> list[dict]:
     """Dice qué se oyó en cada «ll» y cada «y» del texto, y si fue el sonido rioplatense. Escribe los sonidos que
     tendría que tener el texto, los empareja en orden con los que oyó el reconocedor y mira cuál quedó frente a
     cada sitio. Un «sh» que cae en otro lado, como el de «show», no suma. Devuelve una ficha por sitio, en orden:
-    {"palabra", "sonido", "rioplatense"}. El sonido es None si en ese lugar no se oyó nada."""
+    {"palabra", "sonido", "rioplatense", "dudoso"}. El sonido es None si en ese lugar no se oyó nada. Dudoso es que
+    se oyó un sonido que también tienen otros acentos: no cuenta como rioplatense ni prueba que falló."""
     esperados, oidos, hueco = sonidos_del_texto(texto), sonidos_oidos(fonemas), 0.7
     n, m = len(esperados), len(oidos)
     costo = [[j * hueco for j in range(m + 1)]] + [[(i + 1) * hueco] + [0.0] * m for i in range(n)]
@@ -780,7 +787,12 @@ def acento_por_palabra(texto: str, fonemas: str) -> list[dict]:
             i, oido = i - 1, None  # un sonido del texto que no se oyó
         if esperados[i][0] == "Y":
             sitios.append(
-                {"palabra": esperados[i][1], "sonido": oido, "rioplatense": bool(oido) and oido in RIOPLATENSES}
+                {
+                    "palabra": esperados[i][1],
+                    "sonido": oido,
+                    "rioplatense": bool(oido) and oido in RIOPLATENSES,
+                    "dudoso": bool(oido) and oido in DUDOSOS,
+                }
             )
     return sitios[::-1]
 
@@ -842,7 +854,9 @@ def medir(rutas: list[str], texto: str | None = None, minimo: float = 0.0) -> in
 def _sitios_fallados(sitios: list[dict]) -> str:
     """Para leer de un vistazo en qué palabras no sonó el acento y qué se oyó ahí."""
     fallados = [
-        f"{s['palabra']} «{s['sonido']}»" if s["sonido"] else f"{s['palabra']} sin sonido"
+        f"{s['palabra']} «{s['sonido']}»{' dudosa' if s['dudoso'] else ''}"
+        if s["sonido"]
+        else f"{s['palabra']} sin sonido"
         for s in sitios
         if not s["rioplatense"]
     ]

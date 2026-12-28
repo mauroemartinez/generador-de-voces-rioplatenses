@@ -75,6 +75,7 @@
   .toma { display: grid; gap: 8px; align-content: start; }
   .toma h4 { margin: 0; font-size: .95rem; font-weight: 500; color: #BBC5D1; transition: color .3s; }
   .toma.sonando h4 { color: #62D286; }
+  .grafico { display: block; width: 100%; max-width: 860px; height: auto; margin: 16px 0; }
   .toma audio { display: block; width: 100%; max-width: 420px; height: 40px; }
   ol { margin: 12px 0 0; padding-left: 1.2em; max-width: 80ch; color: #BBC5D1; }
   li { margin: 8px 0; }
@@ -129,11 +130,11 @@
         <h3>Clara</h3>
         <div>
           <audio controls preload="metadata" src="muestras/clara.mp3" aria-label="Clara"></audio>
-          <p class="cuenta">Sonó rioplatense en 3 de 3 palabras con «ll» o «y».</p>
+          <p class="cuenta">Sonó rioplatense en 1 de 3 palabras con «ll» o «y». Las otras dos son dudosas.</p>
         </div>
         <div>
           <p lang="es">«¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?»</p>
-          <p class="oido">daled<b>ʒ</b>a<b>ʒ</b>eɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
+          <p class="oido">daledʒaʒeɣulaɾrepwoɪtaipoɾsuɾtenaðjesjolβiðoðela<b>ʃ</b>eɾvakiɾexkekompaɾemosaβjoniβako</p>
         </div>
       </article>
       <article class="voz">
@@ -202,6 +203,10 @@
         </div>
       </div>
     <p class="nota" style="margin-top:20px">El acento viaja en la forma de hablar y no en el color de la voz. Un transcriptor, que es otro modelo, escribió «hierba» en las tomas con sólo el timbre y «yerba» en las otras. Si en vez de mostrarle una grabación le describimos la voz, también suena «hierba».</p>
+    <h3 style="margin-top:28px">¿Y quién controla al control?</h3>
+    <p class="nota">Le pasamos grabaciones de 115 personas de Argentina, Colombia y Perú. El control que teníamos daba por rioplatenses casi la misma proporción de palabras colombianas que de argentinas. Cambiamos qué sonidos cuentan y lo confirmamos con otras 213 grabaciones, con la regla escrita antes de mirarlas.</p>
+    <img class="grafico" src="calibracion-es.svg" width="860" height="470" loading="lazy" alt="Palabras contadas como rioplatenses. Argentina: 70 % con el criterio anterior y 81 % con el nuevo. Colombia: 65 % y 0 %. Perú: 17 % y 0 %.">
+    <p class="nota">Todavía se le escapa cerca de un 20 % de las palabras argentinas: una que falla es un motivo para escuchar. El detalle está en <a href="https://github.com/mauroemartinez/generador-de-voces-rioplatenses/blob/main/docs/decisiones.md">las decisiones del proyecto</a>.</p>
   </section>
 
   <section class="vidrio" aria-labelledby="armado">

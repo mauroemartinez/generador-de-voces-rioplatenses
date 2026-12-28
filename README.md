@@ -59,11 +59,11 @@ The [project page](https://mauroemartinez.github.io/generador-de-voces-rioplaten
 |---|---|---|---|
 | Victoria | [victoria.mp3](docs/muestras/victoria.mp3) | `arf_08784` | 2 of 2 |
 | Julieta | [julieta.mp3](docs/muestras/julieta.mp3) | `arf_06136` | 2 of 2 |
-| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 3 of 3 |
+| Clara | [clara.mp3](docs/muestras/clara.mp3) | `arf_03349` | 1 of 3 |
 | Nicolás | [nicolas.mp3](docs/muestras/nicolas.mp3) | `arm_07049` | 2 of 2 |
 | Santiago | [santiago.mp3](docs/muestras/santiago.mp3) | `arm_02484` | 2 of 2 |
 
-“Accent” says in how many of the words with “ll” or “y” in the sentence the recognizer heard the Rioplatense sound: “ya”, “llegó” and “yerba”. Reproduce it like this:
+“Accent” says in how many of the words with “ll” or “y” in the sentence the recognizer heard the Rioplatense sound: “ya”, “llegó” and “yerba”. On Clara's “ya” and “llegó” it heard a `ʒ`: that is the voiced Rioplatense variant, but also the “y” of other countries. `medir` marks it as doubtful and does not count it. Reproduce it like this:
 
 ```powershell
 python voces.py medir docs/muestras/clara.mp3 --texto "¡Dale! Ya llegó la respuesta y por suerte nadie se olvidó de la yerba. ¿Querés que comparemos avión y barco?"
@@ -83,12 +83,12 @@ To see where the accent comes from, we generated the same sentence in the same v
 | Victoria | The way of speaking too | [victoria-completa.mp3](docs/comparacion/victoria-completa.mp3) | `bokedekeʃevileaʃerba` | 2 of 2 | yerba |
 | Santiago | Only the timbre | [santiago-timbre.mp3](docs/comparacion/santiago-timbre.mp3) | `boskerʲeskijebʲilajerba` | 0 of 2 | hierba |
 | Santiago | The way of speaking too | [santiago-completa.mp3](docs/comparacion/santiago-completa.mp3) | `bohkiɾikiʃebilaʃerva` | 2 of 2 | yerba |
-| Clara | Only the timbre | [clara-timbre.mp3](docs/comparacion/clara-timbre.mp3) | `boskireeskedʲevilaʑerva` | 1 of 2 | hierba |
-| Clara | The way of speaking too | [clara-completa.mp3](docs/comparacion/clara-completa.mp3) | `buhkerikisɵvilaserba` | 0 of 2 | yerba |
+| Clara | Only the timbre | [clara-timbre.mp3](docs/comparacion/clara-timbre.mp3) | `boskireeskedʲevilaʑerva` | 0 of 2 | hierba |
+| Clara | The way of speaking too | [clara-completa.mp3](docs/comparacion/clara-completa.mp3) | `buhkerikisɵvilaserba` | 2 of 2 | yerba |
 | Nicolás | Only the timbre | [nicolas-timbre.mp3](docs/comparacion/nicolas-timbre.mp3) | `bɔkeɾekejevɪlaerba` | 0 of 2 | hierba |
-| Nicolás | The way of speaking too | [nicolas-completa.mp3](docs/comparacion/nicolas-completa.mp3) | `bokeɾɪkisevileserva` | 0 of 2 | yerba |
+| Nicolás | The way of speaking too | [nicolas-completa.mp3](docs/comparacion/nicolas-completa.mp3) | `bokeɾɪkisevileserva` | 2 of 2 | yerba |
 
-In all four voices, the transcriber wrote “hierba” when the model copied only the timbre and “yerba” when it copied the way of speaking too. The word-by-word check says the same for Victoria and Santiago: 0 of 2 against 2 of 2. For Clara and Nicolás it does not. In their takes with the way of speaking, the recognizer wrote an “s” on those words, which does not count as Rioplatense. And in Clara's timbre-only take it heard the Rioplatense sound on “yerba”. The check depends on what the recognizer hears: a failed word is a reason to listen to the take, not a verdict.
+In all four voices, the transcriber wrote “hierba” when the model copied only the timbre and “yerba” when it copied the way of speaking too. The word-by-word check says the same: 0 of 8 against 8 of 8. It was not like that at first: up to version 0.2.0, Clara's and Nicolás's takes with the accent got 0 of 2. The check was failing, not the accent, and [this is how we found out](#we-tested-the-check-on-real-people). A failed word is still a reason to listen to the take, not a verdict.
 
 The numbers come from these same files:
 
@@ -98,6 +98,20 @@ python voces.py revisar docs/comparacion "¿Vos querés que lleve la yerba?"
 ```
 
 To generate them again on your machine, run `python voces.py generar ejemplos/comparacion.json`.
+
+### We tested the check on real people
+
+A check that nobody checked does not say much. We ran it on recordings of people whose accent is known: 44 from Argentina, who should give “sherba”, and 71 from Colombia and Peru, who should give “hierba”.
+
+![With the previous criterion, the check counted as Rioplatense 70% of the Argentine places and 65% of the Colombian ones. With the new one, 81% and 0%](docs/calibracion-en.svg)
+
+The check we had could not tell an Argentine from a Colombian. It counted the strong Colombian “y”, which the recognizer writes as `ʒ`, as Rioplatense, and the Argentine “sh” that it sometimes writes as `s` as an error. We changed which sounds count. Since the new criterion came from looking at that data, we wrote down when we would accept it and tried it on another 213 recordings. Those are the ones in the chart.
+
+```powershell
+python experimentos/calibracion.py resumen --tanda 2    # redoes the figures, no models needed
+```
+
+The alternatives, the cost and what we still do not know are in [the project decisions](docs/decisiones.md), in Spanish.
 
 ## Install
 
@@ -135,7 +149,7 @@ victoria-completa    1.5 s  221 Hz  variación 2.7  6.8 síl/s  sh 2  y 0  acent
 victoria-timbre      1.8 s  232 Hz  variación 2.3  4.5 síl/s  sh 0  y 0  acento 0 de 2 (lleve «j», yerba «j»)  boːskerʲeskʌjevʲiɭajerva
 ```
 
-`acento 2 de 2` means both words with “ll” or “y” sounded Rioplatense. When one fails, `medir` names it and shows what was heard there: a “j” is the sound of “hierba”. An “sh” that belongs to another word, like the one in “shopping”, does not count. The line ends with what the recognizer heard.
+`acento 2 de 2` means both words with “ll” or “y” sounded Rioplatense. When one fails, `medir` names it and shows what was heard there: a “j” is the sound of “hierba”, and a `ʒ` is marked as doubtful (`dudosa`). An “sh” that belongs to another word, like the one in “shopping”, does not count. The line ends with what the recognizer heard.
 
 `sh` and `y` are the counts for the whole audio, without looking at the text. They are all there is when you measure a folder without a batch. For a single audio, pass its text with `--texto`. With `--minimo 1`, `medir` exits with 1 if a word failed in any take.
 
@@ -204,6 +218,7 @@ On a laptop, `$env:OMP_NUM_THREADS = 4` was faster than using every core. On Win
 ## Under the hood
 
 - **The accent is measured in sounds and located word by word.** `acento_por_palabra` writes down the sounds the text should have, pairs them in order with the ones the recognizer heard, and looks at what landed on each “ll” and each “y”. So an “sh” from “shopping” does not pass as accent, and when something fails you know in which word.
+- **The check was tested on people.** 115 people from three countries, with the rule written before looking at the second batch. An automatic test warns if a change makes it worse. See [the decisions](docs/decisiones.md), in Spanish.
 - **A 1.7-billion-parameter model on a laptop with no graphics card.** The model ships in `bfloat16`. On a processor that cannot handle it natively every operation is emulated and takes forever, and converting everything to `float32` doubles the memory. `_por_bloques` leaves the large layers as they ship and converts 256 rows at a time, right before using them, into a buffer it reuses.
 - **It downloads only what it needs.** The corpus weighs 1.8 GB. `hablantes` reads the index of the archive and requests, by byte ranges, just three or four sentences per person.
 - **It picks the reference by what it says.** For each speaker it keeps the sentences with the most words with “y”, “ll” and voseo, because the model copies the accent it hears.
@@ -227,6 +242,7 @@ Every field, the waiting times and what to do on each error are in the [referenc
 
 - **The automatic check said everything was fine.** A transcriber writes words and does not say how they sounded: it can write “yerba” even when it sounds like “hierba”. That is why we measure sounds.
 - **One “sh” anywhere in the audio was enough.** A sentence with “shopping” passed the check even if “llegó” sounded like Spain. Now `medir` finds each “ll” and each “y” of the text and says what was heard there.
+- **The check mistook a Colombian for an Argentine.** It counted 65% of the Colombian “ll” and “y” as Rioplatense. We saw it when we [tested it on real people](#we-tested-the-check-on-real-people), and changed which sounds count.
 - **Copying only the timbre is not enough.** With `solo_timbre` the voice keeps its colour and loses the accent: it says “hierba”. It is useful to make a voice speak another language, not for Rioplatense Spanish.
 - **The model sometimes does not stop and keeps babbling.** The program caps the length and tries another seed, up to four times.
 - **Several sentences together run into each other.** Generate one per file, try a few seeds and join them with a pause.
@@ -242,7 +258,7 @@ Every field, the waiting times and what to do on each error are in the [referenc
 
 - It takes between 4 and 30 seconds per second of audio, depending on [the mode](#the-two-modes), and longer for very short sentences. Good for videos and demos, not for live conversation.
 - The numbers help you discard takes. The last word belongs to someone who listens.
-- The word-by-word check depends on the sound recognizer. In two of the eight takes of [the comparison](#the-same-voice-with-and-without-the-accent) it wrote an “s” where the transcriber understood “lleve” and “yerba”, and in another it heard the Rioplatense sound where the transcriber wrote “hierba”. Between the WAV and the MP3 of the same take, a sound or two changed as well.
+- The word-by-word check depends on the sound recognizer. It misses about 20% of the “ll” and “y” of Argentine people, and it was not tried on accents from Spain, Mexico or Chile. Between the WAV and the MP3 of the same take, a sound or two changed as well.
 - The voice comparison was tried on 29 short takes of seven voices and was not checked against listening tests. Use it as a guide to rank seeds.
 - There is no direct control over emotion.
 - If you publish audio made with OpenSLR 61 speakers, include the [credits](#credits). With your own recording this does not apply.
@@ -263,8 +279,10 @@ voces.py                   the whole program
 lote.schema.json           the batch format
 ejemplos/lote.json         two sentences to try
 ejemplos/comparacion.json  the same sentence with and without the accent
+experimentos/              the test of the check on real people
 tests/                     tests that run without models
 docs/reference.md          reference for scripts and AI agents
+docs/decisiones.md         why each thing is the way it is, in Spanish
 docs/muestras/             five voices to listen to, CC BY-SA 4.0
 docs/comparacion/          the eight takes of the comparison, CC BY-SA 4.0
 docs/index.html            the project page, with en.html in English
@@ -277,6 +295,7 @@ datos/                     models and audio, never uploaded
 Thanks to the volunteers in Buenos Aires who recorded the corpus, and to those who published it.
 
 - **Corpus:** [Crowdsourced high-quality Argentinian Spanish speech data set, OpenSLR 61](https://www.openslr.org/61/). Copyright 2018, 2019 Google, Inc. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **To test the check:** the sister corpora from [Colombia, OpenSLR 72](https://www.openslr.org/72/), and [Peru, OpenSLR 73](https://www.openslr.org/73/), under the same license. The tables in `experimentos/` carry sentences from the three corpora and are under CC BY-SA 4.0.
 - **Paper:** Guevara-Rukoz et al., [Crowdsourcing Latin American Spanish for Low-Resource Text-to-Speech](https://www.aclweb.org/anthology/2020.lrec-1.801), LREC 2020.
 - **Changes:** the samples and the comparison takes are new sentences, synthesized with Qwen3-TTS from those recordings, with adjusted loudness. The Nicolás sample is slowed down by 8%. The comparison takes had the silence at both ends trimmed.
 
@@ -288,4 +307,4 @@ If you use one of these voices, copy this next to your work:
 
 ## License
 
-The code is under [Apache 2.0](LICENSE). The audio in `docs/muestras/` and `docs/comparacion/` is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models and recordings are downloaded from their source and have their own licenses.
+The code is under [Apache 2.0](LICENSE). The audio in `docs/muestras/` and `docs/comparacion/` and the tables in `experimentos/` are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models and recordings are downloaded from their source and have their own licenses.

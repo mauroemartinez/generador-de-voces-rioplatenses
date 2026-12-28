@@ -17,6 +17,7 @@ import numpy as np
 import pytest
 
 import voces
+from experimentos import calibracion
 
 RAIZ = Path(__file__).parent.parent
 EJEMPLO = json.loads((RAIZ / "ejemplos" / "lote.json").read_text(encoding="utf-8"))
@@ -71,7 +72,8 @@ def correr(*argumentos: str) -> int:
     "fonemas, esperado",
     [
         ("laʃeɾβa", (1, 0)),  # «la sherba», rioplatense
-        ("laʒeɾβa", (1, 0)),  # la variante sonora, también rioplatense
+        ("laʒeɾβa", (0, 0)),  # dudosa: es la variante sonora rioplatense y también la «y» fuerte de Colombia
+        ("laserβa", (0, 0)),  # sin el texto, una «s» puede ser cualquiera
         ("laʎeɾβa", (0, 1)),  # «la hierba», con la ll de España
         ("laʝeɾβa", (0, 1)),
         ("tʃau", (0, 0)),  # la «ch» no es yeísmo
@@ -114,7 +116,11 @@ def test_sonidos_oidos_separa_la_ch_y_saltea_las_marcas():
     [
         (FRASE, COMPLETA, [("lleve", "ʃ", True), ("yerba", "ʃ", True)]),
         (FRASE, TIMBRE, [("lleve", "j", False), ("yerba", "j", False)]),
-        (FRASE, "bokeɾikisevilaɕerva", [("lleve", "s", False), ("yerba", "ɕ", True)]),  # dice cuál falló y qué se oyó
+        (
+            FRASE,
+            "bokeɾikisevilaɕerva",
+            [("lleve", "s", True), ("yerba", "ɕ", True)],
+        ),  # la «s» en el sitio de una «ll» es «sh»
         (FRASE, "boskeɾeskeʎeβelaʃeɾβa", [("lleve", "ʎ", False), ("yerba", "ʃ", True)]),
         # Un «sh» que está en otra palabra no suma: antes alcanzaba con que hubiera uno en cualquier lado.
         ("Vi un show en Shanghái y ya volví.", "biunʃowenʃaŋɡaiʃaβolβi", [("ya", "ʃ", True)]),
@@ -125,7 +131,7 @@ def test_sonidos_oidos_separa_la_ch_y_saltea_las_marcas():
         (
             "Los reyes de mayo, con inyección.",
             "losreʃesðemaʃokonindʒeksjon",
-            [("reyes", "ʃ", True), ("mayo", "ʃ", True), ("inyección", "ʒ", True)],
+            [("reyes", "ʃ", True), ("mayo", "ʃ", True), ("inyección", "ʒ", False)],
         ),
         ("Son 100 cajas y ya llegan.", "sonsjenkaxasiʃaʃeɣan", [("ya", "ʃ", True), ("llegan", "ʃ", True)]),
         ("Hoy el rey y la ley.", "ojelrejilalej", []),
@@ -137,6 +143,30 @@ def test_sonidos_oidos_separa_la_ch_y_saltea_las_marcas():
 def test_acento_por_palabra(texto, fonemas, esperado):
     sitios = voces.acento_por_palabra(texto, fonemas)
     assert [(s["palabra"], s["sonido"], s["rioplatense"]) for s in sitios] == esperado
+    assert all(s["dudoso"] == (s["sonido"] in ("ʒ", "ʑ")) for s in sitios)
+
+
+@pytest.mark.parametrize("tanda", [1, 2])
+def test_el_control_separa_argentinos_de_colombianos_y_peruanos(tanda):
+    """Con lo que oyó el reconocedor en grabaciones de personas de verdad, sin volver a cargarlo."""
+    audios = {f["frase"]: f for f in calibracion.leer(tanda)}
+    tasa = {}
+    for pais in calibracion.PAISES:
+        sitios = [
+            s["rioplatense"]
+            for f in audios.values()
+            if f["pais"] == pais
+            for s in voces.acento_por_palabra(f["texto"], f["fonemas"])
+        ]
+        tasa[pais] = sum(sitios) / len(sitios)
+    assert tasa["Argentina"] >= 0.7 and tasa["Colombia"] <= 0.05 and tasa["Perú"] <= 0.05
+
+
+def test_la_segunda_tanda_no_repite_frases_ni_personas_de_otros_paises():
+    primera, segunda = calibracion.leer(1), calibracion.leer(2)
+    assert not {f["frase"] for f in primera} & {f["frase"] for f in segunda}
+    de_afuera = [{f["hablante"] for f in tanda if f["pais"] != "Argentina"} for tanda in (primera, segunda)]
+    assert not de_afuera[0] & de_afuera[1]
 
 
 def test_colapsar_saca_repetidos_y_marcas():
@@ -559,7 +589,7 @@ def test_generar_usa_idioma_y_solo_timbre(datos, generador):
 @pytest.fixture
 def reconocedor(datos, monkeypatch):
     """Arma `medir` con un reconocedor de mentira. Devuelve una función que carga lo que va a oír en cada audio."""
-    cola, letras = [], sorted(set(COMPLETA + TIMBRE + "ɾβɕtwŋ"))
+    cola, letras = [], sorted(set(COMPLETA + TIMBRE + "ɾβɕʒtwŋ"))
     vocabulario = {"<pad>": 0} | {letra: n for n, letra in enumerate(letras, 1)}
     (voces.MODELOS / "fonemas").mkdir(parents=True)
     (voces.MODELOS / "fonemas" / "vocab.json").write_text(json.dumps(vocabulario), encoding="utf-8")
@@ -615,8 +645,8 @@ def test_medir_controla_el_acento_de_cada_frase_del_lote(tres_tomas, reconocedor
     assert hola["segundos"] == 2.0 and hola["tono_hz"] == 210.0 and hola["fonemas"] == COMPLETA
     assert (timbre["sh"], timbre["y"], timbre["esperados"], timbre["rioplatenses"]) == (0, 0, 2, 0)
     assert timbre["sitios"] == [
-        {"palabra": "lleve", "sonido": "j", "rioplatense": False},
-        {"palabra": "yerba", "sonido": "j", "rioplatense": False},
+        {"palabra": "lleve", "sonido": "j", "rioplatense": False, "dudoso": False},
+        {"palabra": "yerba", "sonido": "j", "rioplatense": False, "dudoso": False},
     ]
     assert "esperados" not in verso and "sitios" not in verso  # el acento se controla en las frases en español
 
@@ -628,15 +658,16 @@ def test_medir_dice_en_que_palabra_fallo_y_sale_con_1_si_se_le_pide_un_minimo(tr
     assert hola.startswith("hola ") and hola.endswith(f"sh 2  y 0  acento 2 de 2  {COMPLETA}")
     assert timbre.endswith(f"sh 0  y 0  acento 0 de 2 (lleve «j», yerba «j»)  {TIMBRE}")
     assert verso.endswith("sh 0  y 0  tʃwaŋ")
-    reconocedor(COMPLETA, "bokeɾikisevilaɕerva", "tʃwaŋ")
+    reconocedor(COMPLETA, "bokeɾikiʒevilaɕerva", "tʃwaŋ")
     assert correr("medir", tres_tomas, "--minimo", "0.5") == 0  # la mitad de los sitios alcanza
-    assert "acento 1 de 2 (lleve «s»)" in capsys.readouterr().out
+    assert "acento 1 de 2 (lleve «ʒ» dudosa)" in capsys.readouterr().out
 
 
 def test_medir_un_audio_suelto_con_su_texto_o_sin_el(tres_tomas, reconocedor, capsys):
     reconocedor("laʃeɾβa", "laʃeɾβa", "lakae")
     assert correr("medir", "demo/hola.wav", "--texto", "La yerba.", "--json") == 0
-    assert json.loads(capsys.readouterr().out)["sitios"] == [{"palabra": "yerba", "sonido": "ʃ", "rioplatense": True}]
+    sitio = {"palabra": "yerba", "sonido": "ʃ", "rioplatense": True, "dudoso": False}
+    assert json.loads(capsys.readouterr().out)["sitios"] == [sitio]
     assert correr("medir", "demo/hola.wav", "--json") == 0
     assert "esperados" not in json.loads(capsys.readouterr().out)  # sin texto no hay con qué comparar
     assert correr("medir", "demo/hola.wav", "--texto", "La calle.") == 0
